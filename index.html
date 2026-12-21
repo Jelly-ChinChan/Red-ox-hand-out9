@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【展氏新解】連鎖分析與反滴定法：KMnO₄ 標定、pH 產物與重鉻酸鉀反滴定</title>
+  <meta name="description" content="高三化學選修：酸鹼與氧化還原連鎖分析標定 KMnO4、KMnO4 在酸性/中性/鹼性之還原產物與電子數、過錳酸鉀反滴定 Fe2+ 原理，以及 Cr2O7^2- 反滴定 NO2- 實戰（S2O3^2- 失 8e-）。">
+  <meta property="og:title" content="【展氏新解】連鎖分析與反滴定法：KMnO₄ 標定、pH 產物與重鉻酸鉀反滴定">
+  <meta property="og:description" content="① 連鎖標定（酸鹼＋氧化還原） · ② KMnO₄ 酸度與變色 · ③ 反滴定電子總帳 · ④ Cr₂O₇²⁻ 反滴定 NO₂⁻（S₂O₃²⁻ 失 8e⁻）">
+  <style>
+    :root {
+      --bg-board: #142c1f;
+      --board-frame: #3d2314;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --chalk-yellow: #fde047;
+      --chalk-cyan: #67e8f9;
+      --chalk-orange: #fdba74;
+      --chalk-green: #86efac;
+      --chalk-red: #f87171;
+      --chalk-pink: #f472b6;
+      --chalk-purple: #c084fc;
+      --highlight-bg: rgba(253, 224, 71, 0.18);
+      --section-box-bg: rgba(0, 0, 0, 0.22);
+      --reaction-bg: rgba(0, 0, 0, 0.35);
+      --diagram-bg: rgba(8, 22, 15, 0.72);
+      --table-th-bg: rgba(255, 255, 255, 0.1);
+      --box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+
+      --ext-card-bg: #131a2e;
+      --ext-card-border: #3b4261;
+      --ext-title: #c084fc;
+      --ext-badge-bg: rgba(192, 132, 252, 0.18);
+      --ext-badge-border: #a855f7;
+      --ext-inner-box: rgba(0, 0, 0, 0.3);
+    }
+
+    body.theme-paper {
+      --bg-board: #ffffff;
+      --board-frame: #94a3b8;
+      --card-bg: #f8fafc;
+      --card-border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --chalk-yellow: #92400e;
+      --chalk-cyan: #0284c7;
+      --chalk-orange: #c2410c;
+      --chalk-green: #15803d;
+      --chalk-red: #b91c1c;
+      --chalk-pink: #be185d;
+      --chalk-purple: #7e22ce;
+      --highlight-bg: #fef3c7;
+      --section-box-bg: #f1f5f9;
+      --reaction-bg: #e2e8f0;
+      --diagram-bg: #f1f5f9;
+      --table-th-bg: #e2e8f0;
+      --box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+
+      --ext-card-bg: #f5f3ff;
+      --ext-card-border: #c7d2fe;
+      --ext-title: #4338ca;
+      --ext-badge-bg: #ede9fe;
+      --ext-badge-border: #6366f1;
+      --ext-inner-box: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; overflow-x: hidden; }
+
+    body {
+      background-color: #08100c;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text-main);
+      padding: 8px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-wrap: pretty;
+    }
+
+    body.theme-paper { background-color: #e2e8f0; }
+
+    .toolbar {
+      width: 100%;
+      max-width: 1680px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 16px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    body.theme-paper .toolbar {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .toolbar-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .toolbar-title { font-weight: 700; font-size: 0.88rem; }
+
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    @media (max-width: 720px) {
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    }
+
+    .btn {
+      padding: 7px 14px;
+      font-size: 0.86rem;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+    .btn-primary { background: #2563eb !important; color: #ffffff !important; border-color: #3b82f6 !important; }
+
+    .board-container {
+      width: 100%;
+      max-width: 1680px;
+      background-color: var(--bg-board);
+      border: 8px solid var(--board-frame);
+      border-radius: 14px;
+      box-shadow: var(--box-shadow);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 600px) { .board-container { border-width: 5px; padding: 8px; } }
+
+    .board-header {
+      text-align: center;
+      border-bottom: 2px dashed var(--card-border);
+      padding-bottom: 10px;
+    }
+
+    .main-title-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .board-header h1 {
+      font-size: clamp(1.18rem, 3.1vw, 1.58rem);
+      letter-spacing: 1.5px;
+      color: var(--chalk-yellow);
+      font-weight: 900;
+    }
+
+    .badge-pill {
+      font-size: 0.78rem;
+      background: var(--highlight-bg);
+      color: var(--chalk-yellow);
+      padding: 3px 8px;
+      border-radius: 20px;
+      border: 1px solid var(--chalk-yellow);
+      font-weight: 700;
+    }
+
+    /* 4 欄大黑板架構 */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1280px) { .board-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .board-grid { grid-template-columns: 1fr; } }
+
+    .col-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .col-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--chalk-yellow);
+      border-bottom: 2px solid rgba(253, 224, 71, 0.45);
+      padding-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .section-box {
+      background: var(--section-box-bg);
+      border-left: 3px solid var(--chalk-yellow);
+      padding: 8px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+
+    .sub-head {
+      font-weight: 900;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+      font-size: 0.83rem;
+      letter-spacing: 0.3px;
+    }
+    body.theme-paper .sub-head { color: #1e293b; }
+
+    .reaction-box {
+      background: var(--reaction-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace;
+      font-size: 0.75rem;
+      line-height: 1.58;
+      letter-spacing: -0.2px;
+    }
+
+    .note-pill {
+      display: block;
+      text-align: center;
+      padding: 5px 7px;
+      border-radius: 4px;
+      background: var(--highlight-bg);
+      color: var(--chalk-yellow);
+      font-size: 0.74rem;
+      line-height: 1.48;
+      font-weight: 700;
+      margin-top: auto;
+    }
+
+    /* 內嵌 SVG 容器 */
+    .diagram-slot {
+      width: 100%;
+      background-color: var(--diagram-bg);
+      border-radius: 8px;
+      padding: 6px;
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .diagram-slot svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-axis { stroke: var(--text-sub); stroke-width: 1.6; fill: none; }
+    .svg-text { fill: var(--text-main); font-size: 12px; font-weight: 700; font-family: "Noto Sans TC", sans-serif; }
+    .svg-text-sub { fill: var(--text-sub); font-size: 10px; font-weight: 600; font-family: "Noto Sans TC", sans-serif; }
+    .svg-chem { fill: var(--text-main); font-size: 13px; font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans TC", monospace; }
+
+    .diagram-caption {
+      font-size: 0.71rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* 延伸思維專區響應式排版（2x2 格） */
+    .ext-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .ext-grid { grid-template-columns: 1fr; }
+    }
+
+    /* 迷你表格 */
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.73rem;
+      margin-top: 2px;
+    }
+    .mini-table th, .mini-table td {
+      border: 1px solid var(--card-border);
+      padding: 4px 5px;
+      text-align: center;
+    }
+    .mini-table th {
+      background: var(--table-th-bg);
+      color: var(--chalk-yellow);
+      font-weight: 800;
+    }
+
+    /* 挖空模式樣式 */
+    .cloze { transition: background-color 0.2s ease, color 0.2s ease; cursor: default; }
+    body.cloze-mode .cloze {
+      background: #475569 !important;
+      color: transparent !important;
+      border-radius: 4px;
+      padding: 0 5px;
+      margin: 0 1px;
+      cursor: pointer !important;
+      user-select: none;
+      border: 1px dashed var(--chalk-yellow) !important;
+      display: inline-block;
+      vertical-align: baseline;
+      min-width: 1.5em;
+    }
+    body.cloze-mode.theme-paper .cloze { background: #cbd5e1 !important; border: 1px dashed #475569 !important; }
+    body.cloze-mode .cloze.revealed {
+      background: var(--highlight-bg) !important;
+      color: inherit !important;
+      border: 1.5px solid var(--chalk-green) !important;
+      cursor: pointer !important;
+    }
+
+    /* 測驗 Modal */
+    .quiz-modal {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      z-index: 9999;
+      display: none;
+      overflow-y: auto;
+      padding: 16px 8px;
+    }
+    .quiz-modal.active { display: flex; justify-content: center; align-items: flex-start; }
+    .quiz-card-container {
+      background: #0f172a; border: 2px solid #334155; border-radius: 12px;
+      width: 100%; max-width: 860px; color: #f8fafc; padding: 16px; margin: auto;
+      display: flex; flex-direction: column; gap: 14px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+    body.theme-paper .quiz-card-container { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    .quiz-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid #475569; padding-bottom: 10px; gap: 8px; flex-wrap: wrap;
+    }
+    .quiz-stats-bar {
+      display: flex; justify-content: space-between;
+      background: rgba(255, 255, 255, 0.06); padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; align-items: center;
+      flex-wrap: wrap; gap: 8px;
+    }
+    body.theme-paper .quiz-stats-bar { background: #f1f5f9; }
+    .question-block {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid #334155; border-radius: 8px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    body.theme-paper .question-block { background: #f8fafc; border-color: #e2e8f0; }
+    .q-badge { font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; background: #3b82f6; color: #fff; width: fit-content; }
+    .option-list { display: flex; flex-direction: column; gap: 6px; }
+    .opt-btn {
+      text-align: left; padding: 8px 12px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid #475569; color: inherit; cursor: pointer; font-size: 0.85rem;
+      transition: all 0.15s;
+    }
+    body.theme-paper .opt-btn { background: #ffffff; border-color: #cbd5e1; }
+    .opt-btn.correct { background: #14532d !important; border-color: #22c55e !important; color: #86efac !important; font-weight: bold; }
+    body.theme-paper .opt-btn.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; }
+    .opt-btn.wrong { background: #7f1d1d !important; border-color: #ef4444 !important; color: #fca5a5 !important; font-weight: bold; }
+    body.theme-paper .opt-btn.wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; }
+    .expl-box {
+      margin-top: 4px; padding: 8px; background: rgba(0, 0, 0, 0.3);
+      border-left: 3px solid #f59e0b; border-radius: 4px; font-size: 0.82rem; display: none; line-height: 1.5;
+    }
+    body.theme-paper .expl-box { background: #f1f5f9; }
+    .expl-box.show { display: block; }
+
+    .footer {
+      text-align: center; padding: 14px 0 6px 0; border-top: 1px dashed var(--card-border);
+      font-size: 0.8rem; color: var(--text-sub); display: flex; flex-direction: column; gap: 4px; align-items: center;
+    }
+    .footer-copyright { font-weight: 800; color: var(--chalk-yellow); letter-spacing: 1px; }
+
+    @media print {
+      .toolbar, .quiz-modal { display: none !important; }
+      body { background: #ffffff !important; padding: 0 !important; }
+      .board-container { border: none !important; box-shadow: none !important; max-width: 100% !important; }
+      @page { size: A4 landscape; margin: 4mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 控制工具列 -->
+  <div class="toolbar">
+    <div class="toolbar-title-wrap">
+      <span class="brand-tag">展氏新解</span>
+      <span class="toolbar-title">連鎖分析與反滴定法：KMnO₄ 標定、pH 產物與重鉻酸鉀反滴定</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="openQuiz()">📝 進入隨堂測驗</button>
+      <button class="btn" onclick="toggleTheme()">🎨 切換黑板/紙本模式</button>
+      <button class="btn" onclick="toggleCloze()">✏️ 課堂挖空複習</button>
+      <button class="btn" onclick="window.print()">🖨️ 列印 A4 講義</button>
+    </div>
+  </div>
+
+  <div class="board-container">
+
+    <!-- 頂部黑板標題 -->
+    <div class="board-header">
+      <div class="main-title-wrap">
+        <span class="brand-tag" style="font-size:0.95rem; padding:3px 8px;">展氏新解</span>
+        <h1>連鎖分析與反滴定法：KMnO₄ 標定、pH 產物與重鉻酸鉀反滴定</h1>
+        <span class="badge-pill">① 酸鹼＋氧化還原連鎖標定 · ② KMnO₄ 不同 pH 產物 · ③ 反滴定電子總帳 · ④ Cr₂O₇²⁻ 測 NO₂⁻（S₂O₃²⁻ 失 8e⁻！）</span>
+      </div>
+    </div>
+
+    <!-- 四大核心欄位 -->
+    <div class="board-grid">
+
+      <!-- 欄位一：連鎖分析與 KMnO4 標定 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>一、連鎖分析：KMnO₄ 標定</span>
+          <span style="font-size:0.72rem; opacity:0.85;">酸鹼 × 氧化還原</span>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-cyan);">
+          <div class="sub-head" style="color:var(--chalk-cyan);">1. 為什麼 KMnO₄ 配好後一定要先「標定」？</div>
+          <div style="font-size:0.76rem; line-height:1.58;">
+            • <b>KMnO₄ 反應性大、易見光分解變質</b>，無法直接秤重當作精準標準液，使用前必須先用<span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">標定</span>求出真實濃度。<br>
+            • <b>連鎖策略</b>：利用<b>草酸（H₂C₂O₄）</b>同時是「二質子酸」又是「還原劑」的雙重身分，串聯兩次滴定！
+          </div>
+        </div>
+
+        <!-- 內嵌 SVG 1：雙階段連鎖標定流程圖 -->
+        <div class="diagram-slot">
+          <svg viewBox="0 0 330 218" role="img" aria-label="連鎖分析雙階段標定圖：左為 0.1M 氫氧化鈉 20mL 中和 10mL 草酸求出草酸為 0.1M，右為過錳酸鉀 10mL 氧化還原滴定 50mL 草酸求出過錳酸鉀為 0.2M">
+            <defs>
+              <marker id="arr-chain-yel" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-yellow)" />
+              </marker>
+            </defs>
+
+            <!-- 左卡片外框：步驟 1 酸鹼中和 -->
+            <rect x="6" y="6" width="142" height="206" rx="7" fill="rgba(103,232,249,0.06)" stroke="var(--chalk-cyan)" stroke-width="1.2" />
+            <text x="77" y="21" text-anchor="middle" class="svg-text" style="fill:var(--chalk-cyan); font-size:10px;">① 酸鹼中和（OH⁻＝H⁺）</text>
+
+            <!-- 滴定管（左：NaOH） -->
+            <rect x="33" y="30" width="10" height="48" fill="none" stroke="var(--text-sub)" stroke-width="1.3" />
+            <rect x="34" y="38" width="8" height="39" fill="rgba(103,232,249,0.35)" />
+            <line x1="31" y1="81" x2="45" y2="81" stroke="var(--text-sub)" stroke-width="1.8" />
+            <path d="M 35 78 L 38 92 L 41 78" fill="none" stroke="var(--text-sub)" stroke-width="1.2" />
+            <text x="50" y="45" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.8px;">NaOH</text>
+            <text x="50" y="59" class="svg-text-sub" style="font-size:8.6px;">0.1 M · 20 mL</text>
+            <text x="50" y="74" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.6px; font-weight:800;">計量比 2 : 1</text>
+
+            <!-- 錐形瓶（左：H2C2O4 10mL） -->
+            <path d="M 33 102 L 43 102 L 43 114 L 56 144 L 20 144 L 33 114 Z" fill="rgba(255,255,255,0.05)" stroke="var(--text-sub)" stroke-width="1.4" />
+            <path d="M 27 128 L 49 128 L 54 142 L 22 142 Z" fill="rgba(226,232,240,0.24)" />
+            <text x="62" y="122" class="svg-chem" style="font-size:9.5px;">H₂C₂O₄</text>
+            <text x="62" y="137" class="svg-text-sub" style="font-size:8.8px;">取 10 mL</text>
+
+            <!-- 左下結論 -->
+            <rect x="14" y="156" width="126" height="46" rx="5" fill="rgba(103,232,249,0.14)" stroke="var(--chalk-cyan)" stroke-width="1" />
+            <text x="77" y="174" text-anchor="middle" class="svg-text-sub" style="font-size:8.5px;">求出未知草酸濃度</text>
+            <text x="77" y="193" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10.5px;">[H₂C₂O₄]＝0.1 M</text>
+
+            <!-- 中間串聯箭頭 -->
+            <line x1="150" y1="179" x2="178" y2="179" stroke="var(--chalk-yellow)" stroke-width="2" marker-end="url(#arr-chain-yel)" />
+            <text x="165" y="170" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.5px; font-weight:800;">帶入</text>
+
+            <!-- 右卡片外框：步驟 2 氧化還原 -->
+            <rect x="182" y="6" width="142" height="206" rx="7" fill="rgba(192,132,252,0.08)" stroke="var(--chalk-purple)" stroke-width="1.2" />
+            <text x="253" y="21" text-anchor="middle" class="svg-text" style="fill:var(--chalk-purple); font-size:10px;">② 氧化還原（得e⁻＝失e⁻）</text>
+
+            <!-- 滴定管（右：KMnO4） -->
+            <rect x="208" y="30" width="10" height="48" fill="none" stroke="var(--text-sub)" stroke-width="1.3" />
+            <rect x="209" y="38" width="8" height="39" fill="rgba(147,51,234,0.88)" />
+            <line x1="206" y1="81" x2="220" y2="81" stroke="var(--text-sub)" stroke-width="1.8" />
+            <path d="M 210 78 L 213 92 L 216 78" fill="none" stroke="var(--text-sub)" stroke-width="1.2" />
+            <text x="225" y="45" class="svg-chem" style="fill:var(--chalk-purple); font-size:9.8px;">KMnO₄</text>
+            <text x="225" y="59" class="svg-text-sub" style="font-size:8.6px;">? M · 10 mL</text>
+            <text x="225" y="74" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.6px; font-weight:800;">5e⁻/2e⁻ → 2:5</text>
+
+            <!-- 錐形瓶（右：H2C2O4 50mL） -->
+            <path d="M 208 102 L 218 102 L 218 114 L 231 144 L 195 144 L 208 114 Z" fill="rgba(255,255,255,0.05)" stroke="var(--text-sub)" stroke-width="1.4" />
+            <path d="M 202 128 L 224 128 L 229 142 L 197 142 Z" fill="rgba(226,232,240,0.24)" />
+            <text x="236" y="122" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.2px;">0.1M 草酸</text>
+            <text x="236" y="137" class="svg-text-sub" style="font-size:8.8px;">取 50 mL</text>
+
+            <!-- 右下結論 -->
+            <rect x="190" y="156" width="126" height="46" rx="5" fill="rgba(192,132,252,0.16)" stroke="var(--chalk-purple)" stroke-width="1" />
+            <text x="253" y="174" text-anchor="middle" class="svg-text-sub" style="font-size:8.5px;">完成標定！</text>
+            <text x="253" y="193" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10.5px;">[KMnO₄]＝0.2 M</text>
+          </svg>
+          <div class="diagram-caption">圖 1：以草酸為橋梁，先酸鹼中和求草酸，再氧化還原標定 KMnO₄</div>
+        </div>
+
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-yellow); font-size:0.74rem; line-height:1.58;">
+          <b style="color:var(--chalk-yellow);">【板書例 1 速算】</b><br>
+          • <b>先求草酸</b>（NaOH : H₂C₂O₄ ＝ 2 : 1）：<br>
+            (0.1 M × 20 mL) : ([H₂C₂O₄] × 10 mL) ＝ 2 : 1 ⇒ <span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">0.1 M</span><br>
+          • <b>再求 KMnO₄</b>（KMnO₄ : H₂C₂O₄ ＝ 2 : 5）：<br>
+            ([KMnO₄] × 10 mL) : (0.1 M × 50 mL) ＝ 2 : 5 ⇒ <span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">0.2 M</span>
+        </div>
+
+        <div class="note-pill">
+          📌 展哥口訣：草酸雙重身分——遇鹼放 2H⁺（2:1），遇錳丟 2e⁻（2:5）！
+        </div>
+      </div>
+
+      <!-- 欄位二：KMnO4 酸度不足與三種 pH 產物 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>二、KMnO₄ 的 pH 變色機制</span>
+          <span style="font-size:0.72rem; opacity:0.85;">酸度決定產物與得 e⁻</span>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-purple);">
+          <div class="sub-head" style="color:var(--chalk-purple);">2. 為什麼過錳酸鉀滴定「酸度不足」會出事？</div>
+          <div style="font-size:0.76rem; line-height:1.55;">
+            KMnO₄ 在不同酸鹼環境下會發生不同反應，生成 <b>Mn²⁺</b>、<b>MnO₂</b> 或 <b>MnO₄²⁻</b>，不只顏色變混濁，連<span class="cloze" style="color:var(--chalk-orange); font-weight:bold;">每莫耳轉移電子數</span>都會徹底改變！
+          </div>
+        </div>
+
+        <!-- 內嵌 SVG 2：MnO4- 在酸性、中性/弱酸、鹼性的三路分流圖 -->
+        <div class="diagram-slot">
+          <svg viewBox="0 0 330 208" role="img" aria-label="過錳酸根在不同酸鹼環境下的還原產物與電子數：強酸性變無色錳離子得5電子，弱酸或中性變褐色二氧化錳得3電子，強鹼性變綠色錳酸根得1電子">
+            <defs>
+              <marker id="arr-ph-cyn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-cyan)" />
+              </marker>
+              <marker id="arr-ph-org" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-orange)" />
+              </marker>
+              <marker id="arr-ph-grn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-green)" />
+              </marker>
+            </defs>
+
+            <!-- 左側來源：MnO4- -->
+            <rect x="6" y="70" width="70" height="68" rx="8" fill="rgba(147, 51, 234, 0.3)" stroke="var(--chalk-purple)" stroke-width="1.6" />
+            <text x="41" y="96" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-purple); font-size:12px;">MnO₄⁻</text>
+            <text x="41" y="113" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9.5px; font-weight:800;">Mn ＝ +7</text>
+            <text x="41" y="128" text-anchor="middle" class="svg-text-sub" style="font-size:8.8px;">(深紫色)</text>
+
+            <!-- 分支 1：強酸性 -->
+            <path d="M 76 86 L 102 36 L 136 36" fill="none" stroke="var(--chalk-cyan)" stroke-width="1.6" marker-end="url(#arr-ph-cyn)" />
+            <text x="106" y="29" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-cyan); font-size:8.8px; font-weight:800;">強酸性</text>
+            <rect x="140" y="10" width="184" height="54" rx="6" fill="rgba(103,232,249,0.1)" stroke="var(--chalk-cyan)" stroke-width="1.2" />
+            <circle cx="158" cy="37" r="10" fill="rgba(226,232,240,0.22)" stroke="var(--text-sub)" stroke-width="1.3" />
+            <text x="176" y="32" class="svg-chem" style="fill:var(--chalk-cyan); font-size:11.5px;">Mn²⁺ (+2)</text>
+            <text x="176" y="50" class="svg-text-sub" style="font-size:9px;">無色澄清（滴定標準）</text>
+            <rect x="276" y="23" width="42" height="24" rx="4" fill="rgba(103,232,249,0.22)" stroke="var(--chalk-cyan)" stroke-width="1" />
+            <text x="297" y="39" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10px;">+5e⁻</text>
+
+            <!-- 分支 2：弱酸或中性 -->
+            <line x1="76" y1="104" x2="136" y2="104" stroke="var(--chalk-orange)" stroke-width="1.6" marker-end="url(#arr-ph-org)" />
+            <text x="108" y="97" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-orange); font-size:8.6px; font-weight:800;">弱酸/中性</text>
+            <rect x="140" y="77" width="184" height="54" rx="6" fill="rgba(253,186,116,0.1)" stroke="var(--chalk-orange)" stroke-width="1.2" />
+            <circle cx="158" cy="104" r="10" fill="#78350f" stroke="var(--chalk-orange)" stroke-width="1.3" />
+            <text x="176" y="99" class="svg-chem" style="fill:var(--chalk-orange); font-size:11.5px;">MnO₂↓ (+4)</text>
+            <text x="176" y="117" class="svg-text-sub" style="font-size:9px;">褐色沉澱（遮蔽終點）</text>
+            <rect x="276" y="90" width="42" height="24" rx="4" fill="rgba(253,186,116,0.22)" stroke="var(--chalk-orange)" stroke-width="1" />
+            <text x="297" y="106" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10px;">+3e⁻</text>
+
+            <!-- 分支 3：強鹼性 -->
+            <path d="M 76 122 L 102 171 L 136 171" fill="none" stroke="var(--chalk-green)" stroke-width="1.6" marker-end="url(#arr-ph-grn)" />
+            <text x="106" y="186" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-green); font-size:8.8px; font-weight:800;">強鹼性</text>
+            <rect x="140" y="144" width="184" height="54" rx="6" fill="rgba(134,239,172,0.1)" stroke="var(--chalk-green)" stroke-width="1.2" />
+            <circle cx="158" cy="171" r="10" fill="#15803d" stroke="var(--chalk-green)" stroke-width="1.3" />
+            <text x="176" y="166" class="svg-chem" style="fill:var(--chalk-green); font-size:11.5px;">MnO₄²⁻ (+6)</text>
+            <text x="176" y="184" class="svg-text-sub" style="font-size:9px;">綠色（常續變 MnO₂）</text>
+            <rect x="276" y="157" width="42" height="24" rx="4" fill="rgba(134,239,172,0.22)" stroke="var(--chalk-green)" stroke-width="1" />
+            <text x="297" y="173" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10px;">+1e⁻</text>
+          </svg>
+          <div class="diagram-caption">圖 2：MnO₄⁻ 依溶液酸鹼度分為三種還原路徑（5e⁻ / 3e⁻ / 1e⁻）</div>
+        </div>
+
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>反應環境</th>
+              <th>半反應主產物</th>
+              <th>得 e⁻</th>
+              <th>外觀顏色</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>強酸性</b></td>
+              <td><span class="cloze" style="color:var(--chalk-cyan); font-weight:800;">Mn²⁺</span>（+8H⁺）</td>
+              <td style="color:var(--chalk-yellow); font-weight:800;">5e⁻</td>
+              <td>無色</td>
+            </tr>
+            <tr>
+              <td><b>弱酸/中性</b></td>
+              <td><span class="cloze" style="color:var(--chalk-orange); font-weight:800;">MnO₂</span>（沉澱）</td>
+              <td style="color:var(--chalk-yellow); font-weight:800;">3e⁻</td>
+              <td>褐色</td>
+            </tr>
+            <tr>
+              <td><b>強鹼性</b></td>
+              <td><span class="cloze" style="color:var(--chalk-green); font-weight:800;">MnO₄²⁻</span></td>
+              <td style="color:var(--chalk-yellow); font-weight:800;">1e⁻</td>
+              <td>綠色</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-pill">
+          🎯 展哥記憶法：「酸五無、中三褐、鹼一綠」，背起來秒殺過錳酸鉀變色題！
+        </div>
+      </div>
+
+      <!-- 欄位三：反滴定法原理 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>三、反滴定法（Back Titration）</span>
+          <span style="font-size:0.72rem; opacity:0.85;">故意滴過頭再滴回</span>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-pink);">
+          <div class="sub-head" style="color:var(--chalk-pink);">3. 核心思維：把「過量」交給第二個還原劑收尾！</div>
+          <div style="font-size:0.76rem; line-height:1.58;">
+            • <b>板書實例</b>：以過量 <b>MnO₄⁻</b> 滴定待測 <b>Fe²⁺</b>，<b>故意滴過頭</b>使溶液呈現<b style="color:var(--chalk-purple);">紫色</b>，再改用已知濃度的 <span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">C₂O₄²⁻</span> 把多出來的紫色滴回<b style="color:var(--chalk-green);">無色</b>！<br>
+            • <b>關鍵等式</b>：氧化劑總得電子 ＝ 還原劑 1 失電子 ＋ 還原劑 2 失電子。
+          </div>
+        </div>
+
+        <!-- 內嵌 SVG 3：反滴定流程與電子總帳條 -->
+        <div class="diagram-slot">
+          <svg viewBox="0 0 330 218" role="img" aria-label="反滴定流程與電子守恆總帳圖：過量過錳酸鉀滴定亞鐵離子變紫色，再以草酸根滴回無色；氧化劑總得電子等於亞鐵離子失1電子加上草酸根失2電子">
+            <defs>
+              <marker id="arr-bk-yel" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-yellow)" />
+              </marker>
+            </defs>
+
+            <!-- 上半部：兩階段反滴定裝置 -->
+            <!-- 滴定管 1（MnO4- 過量） -->
+            <rect x="64" y="8" width="10" height="34" fill="none" stroke="var(--text-sub)" stroke-width="1.3" />
+            <rect x="65" y="14" width="8" height="27" fill="rgba(147,51,234,0.88)" />
+            <path d="M 66 42 L 69 52 L 72 42" fill="none" stroke="var(--text-sub)" stroke-width="1.2" />
+            <text x="80" y="23" class="svg-chem" style="fill:var(--chalk-purple); font-size:9.3px;">MnO₄⁻</text>
+            <text x="80" y="36" class="svg-text-sub" style="fill:var(--chalk-pink); font-size:8.4px; font-weight:800;">故意過量</text>
+
+            <!-- 錐形瓶 1（變紫色） -->
+            <path d="M 64 58 L 74 58 L 74 68 L 88 96 L 50 96 L 64 68 Z" fill="rgba(192,132,252,0.16)" stroke="var(--chalk-purple)" stroke-width="1.5" />
+            <path d="M 57 81 L 81 81 L 86 94 L 52 94 Z" fill="rgba(168,85,247,0.82)" />
+            <text x="69" y="110" text-anchor="middle" class="svg-text" style="fill:var(--chalk-purple); font-size:9.5px;">① 呈紫色（過量）</text>
+
+            <!-- 過渡箭頭 -->
+            <line x1="108" y1="78" x2="190" y2="78" stroke="var(--chalk-yellow)" stroke-width="1.8" marker-end="url(#arr-bk-yel)" />
+            <text x="149" y="70" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-cyan); font-size:8.8px; font-weight:800;">以 C₂O₄²⁻ 反滴定</text>
+
+            <!-- 滴定管 2（C2O4^2-） -->
+            <rect x="234" y="8" width="10" height="34" fill="none" stroke="var(--text-sub)" stroke-width="1.3" />
+            <rect x="235" y="14" width="8" height="27" fill="rgba(103,232,249,0.4)" />
+            <path d="M 236 42 L 239 52 L 242 42" fill="none" stroke="var(--text-sub)" stroke-width="1.2" />
+            <text x="250" y="23" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.3px;">C₂O₄²⁻</text>
+            <text x="250" y="36" class="svg-text-sub" style="fill:var(--chalk-green); font-size:8.4px; font-weight:800;">洗回無色</text>
+
+            <!-- 錐形瓶 2（變無色） -->
+            <path d="M 234 58 L 244 58 L 244 68 L 258 96 L 220 96 L 234 68 Z" fill="rgba(134,239,172,0.08)" stroke="var(--chalk-green)" stroke-width="1.5" />
+            <path d="M 227 81 L 251 81 L 256 94 L 222 94 Z" fill="rgba(226,232,240,0.24)" />
+            <text x="239" y="110" text-anchor="middle" class="svg-text" style="fill:var(--chalk-green); font-size:9.5px;">② 變無色（終點）</text>
+
+            <!-- 下半部：電子總帳分配條 -->
+            <line x1="10" y1="120" x2="320" y2="120" stroke="var(--card-border)" stroke-dasharray="4 3" />
+            <text x="165" y="133" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9px; font-weight:800;">電子守恆總帳（左盤總得 e⁻ ＝ 右盤總失 e⁻）</text>
+
+            <!-- 上條：氧化劑總得電子 -->
+            <rect x="12" y="140" width="306" height="26" rx="5" fill="rgba(168,85,247,0.28)" stroke="var(--chalk-purple)" stroke-width="1.3" />
+            <text x="165" y="157" text-anchor="middle" class="svg-chem" style="fill:var(--text-main); font-size:10.3px;">氧化劑總得 e⁻ ＝ [MnO₄⁻] × V(mL) × 5</text>
+
+            <text x="165" y="178" text-anchor="middle" class="svg-text" style="fill:var(--chalk-yellow); font-size:12px;">＝</text>
+
+            <!-- 下條左：待測還原劑 1 -->
+            <rect x="12" y="182" width="154" height="28" rx="5" fill="rgba(253,186,116,0.22)" stroke="var(--chalk-orange)" stroke-width="1.3" />
+            <text x="89" y="200" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-orange); font-size:9.8px;">[Fe²⁺](?) × V₁ × 1</text>
+
+            <text x="174" y="200" text-anchor="middle" class="svg-text" style="fill:var(--chalk-yellow); font-size:11px;">＋</text>
+
+            <!-- 下條右：反滴定還原劑 2 -->
+            <rect x="182" y="182" width="136" height="28" rx="5" fill="rgba(103,232,249,0.2)" stroke="var(--chalk-cyan)" stroke-width="1.3" />
+            <text x="250" y="200" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.6px;">[C₂O₄²⁻] × V₂ × 2</text>
+          </svg>
+          <div class="diagram-caption">圖 3：反滴定只需列「一條電子總帳」，把過量部分直接加在等號右邊</div>
+        </div>
+
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-pink); font-size:0.74rem; line-height:1.58;">
+          <b>各物質半反應與電子數：</b><br>
+          • <b>MnO₄⁻</b>（酸性）→ Mn²⁺（得 <span class="cloze" style="color:var(--chalk-purple); font-weight:bold;">5e⁻</span>）<br>
+          • <b>Fe²⁺</b> → Fe³⁺ ＋ <span class="cloze" style="color:var(--chalk-orange); font-weight:bold;">1e⁻</span>（待測未知數 <b>?</b>）<br>
+          • <b>C₂O₄²⁻</b> → 2CO₂ ＋ <span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">2e⁻</span>（反滴定已知）
+        </div>
+
+        <div class="note-pill">
+          🔥 展哥必殺：別去分開算「剩餘多少」，直接列 總得e⁻ ＝ 還原1 ＋ 還原2！
+        </div>
+      </div>
+
+      <!-- 欄位四：實戰：Cr2O7^2- 反滴定 NO2- -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>四、實戰：Cr₂O₇²⁻ 反滴定 NO₂⁻</span>
+          <span style="font-size:0.72rem; opacity:0.85;">S₂O₃²⁻ 失 8e⁻ 陷阱！</span>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-orange);">
+          <div class="sub-head" style="color:var(--chalk-orange);">4. 板書例 3：二鉻酸根反滴定亞硝酸根</div>
+          <div style="font-size:0.76rem; line-height:1.55;">
+            以 <b>0.1 M Cr₂O₇²⁻（橘色）</b>滴定 <b>10 mL NO₂⁻</b>，耗去 <b>20 mL</b> 後呈橘色（過量），再以 <b>0.1 M S₂O₃²⁻</b> 反滴定至變<b style="color:var(--chalk-green);">綠色</b>需 <b>1 mL</b>，求 <b>[NO₂⁻]</b>？
+          </div>
+        </div>
+
+        <!-- 內嵌 SVG 4：三組電子轉移與 8e- 警示圖 -->
+        <div class="diagram-slot">
+          <svg viewBox="0 0 330 206" role="img" aria-label="二鉻酸根反滴定亞硝酸根三組電子轉移圖：二鉻酸根橘色變綠色得6電子，亞硝酸根變硝酸根失2電子，硫代硫酸根遇強氧化劑變硫酸根失8電子，解得亞硝酸根濃度 0.56M">
+            <!-- 頂部變色提示 -->
+            <rect x="8" y="6" width="314" height="22" rx="5" fill="rgba(253,186,116,0.16)" stroke="var(--chalk-orange)" stroke-width="1" />
+            <text x="165" y="21" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-orange); font-size:9px; font-weight:800;">Cr₂O₇²⁻ 過量（橘色） ── S₂O₃²⁻ 反滴定 ──▶ 2Cr³⁺（綠色）</text>
+
+            <!-- 列 1：氧化劑 Cr2O7^2- -->
+            <rect x="8" y="34" width="314" height="44" rx="6" fill="rgba(253,186,116,0.1)" stroke="var(--chalk-orange)" stroke-width="1.2" />
+            <text x="16" y="52" class="svg-chem" style="fill:var(--chalk-orange); font-size:10.5px;">Cr₂O₇²⁻</text>
+            <text x="16" y="69" class="svg-text-sub" style="font-size:8.4px;">Cr: +6×2 (橘)</text>
+            <text x="112" y="50" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.8px; font-weight:800;">得 6e⁻</text>
+            <line x1="80" y1="56" x2="144" y2="56" stroke="var(--chalk-orange)" stroke-width="1.4" />
+            <text x="150" y="59" class="svg-chem" style="fill:var(--chalk-green); font-size:10.5px;">2Cr³⁺ (綠)</text>
+            <rect x="220" y="42" width="96" height="28" rx="4" fill="rgba(253,224,71,0.16)" stroke="var(--chalk-yellow)" stroke-width="1" />
+            <text x="268" y="60" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9.6px;">0.1×20×6 = 12</text>
+
+            <!-- 列 2：還原劑 1 NO2- -->
+            <rect x="8" y="84" width="314" height="44" rx="6" fill="rgba(103,232,249,0.08)" stroke="var(--chalk-cyan)" stroke-width="1.2" />
+            <text x="16" y="102" class="svg-chem" style="fill:var(--chalk-cyan); font-size:10.5px;">NO₂⁻</text>
+            <text x="16" y="119" class="svg-text-sub" style="font-size:8.4px;">N: +3 (待測)</text>
+            <text x="112" y="100" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-cyan); font-size:8.8px; font-weight:800;">失 2e⁻</text>
+            <line x1="80" y1="106" x2="144" y2="106" stroke="var(--chalk-cyan)" stroke-width="1.4" />
+            <text x="150" y="109" class="svg-chem" style="fill:var(--text-main); font-size:10.5px;">NO₃⁻ (+5)</text>
+            <rect x="220" y="92" width="96" height="28" rx="4" fill="rgba(103,232,249,0.14)" stroke="var(--chalk-cyan)" stroke-width="1" />
+            <text x="268" y="110" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.3px;">[NO₂⁻]×10×2</text>
+
+            <!-- 列 3：還原劑 2 S2O3^2- (失 8e- 紅框警示) -->
+            <rect x="8" y="134" width="314" height="46" rx="6" fill="rgba(248,113,113,0.14)" stroke="var(--chalk-red)" stroke-width="1.5" />
+            <text x="16" y="152" class="svg-chem" style="fill:var(--chalk-red); font-size:10.5px;">S₂O₃²⁻</text>
+            <text x="16" y="170" class="svg-text-sub" style="font-size:8.4px;">S: +2×2 (反滴)</text>
+            <text x="112" y="150" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-red); font-size:9.2px; font-weight:900;">失 8e⁻！</text>
+            <line x1="80" y1="156" x2="144" y2="156" stroke="var(--chalk-red)" stroke-width="1.6" />
+            <text x="150" y="159" class="svg-chem" style="fill:var(--chalk-red); font-size:10.2px;">2SO₄²⁻ (+6)</text>
+            <rect x="220" y="143" width="96" height="28" rx="4" fill="rgba(248,113,113,0.22)" stroke="var(--chalk-red)" stroke-width="1" />
+            <text x="268" y="161" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9.5px;">0.1×1×8 = 0.8</text>
+
+            <!-- 底部計算總結 -->
+            <text x="165" y="199" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10.6px;">12 ＝ [NO₂⁻]×20 ＋ 0.8  ⇒  [NO₂⁻] ＝ 0.56 M</text>
+          </svg>
+          <div class="diagram-caption">圖 4：強氧化劑 Cr₂O₇²⁻ 會將 S₂O₃²⁻ 徹底氧化至 SO₄²⁻（每莫耳失 8e⁻！）</div>
+        </div>
+
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-red); font-size:0.74rem; line-height:1.58;">
+          <b>電子總帳詳解：</b><br>
+          0.1 M × 20 mL × <b style="color:var(--chalk-orange);">6</b> ＝ [NO₂⁻] × 10 mL × <b style="color:var(--chalk-cyan);">2</b> ＋ 0.1 M × 1 mL × <span class="cloze" style="color:var(--chalk-red); font-weight:bold;">8</span><br>
+          12 ＝ 20 × [NO₂⁻] ＋ 0.8 ⇒ 20 × [NO₂⁻] ＝ 11.2<br>
+          解得 <b>[NO₂⁻] ＝ <span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">0.56 M</span></b>
+        </div>
+
+        <div class="note-pill">
+          ⚠️ 魔王警告：遇 I₂ 變 S₄O₆²⁻（失 1e⁻）；遇 Cr₂O₇²⁻ 變 2SO₄²⁻（失 8e⁻）！
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 延伸思維專區 -->
+    <div class="extension-container" style="background: var(--ext-card-bg); border: 2px solid var(--ext-card-border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--ext-badge-border); padding-bottom: 8px;">
+        <div style="font-size: 1.05rem; font-weight: 900; color: var(--ext-title); display: flex; align-items: center; gap: 8px;">
+          <span>🧠 【展氏新解】延伸思維：S₂O₃²⁻ 雙面陷阱、一級標準品觀念、Cr₂O₇²⁻ vs MnO₄⁻ 比較與常見反滴定情境</span>
+        </div>
+        <span style="font-size: 0.78rem; background: var(--ext-badge-bg); border: 1px solid var(--ext-badge-border); color: var(--ext-title); padding: 2px 8px; border-radius: 20px; font-weight: 800;">失 1e⁻ vs 8e⁻ · 標定原理 · 強氧化劑比較 · 反滴定通式</span>
+      </div>
+
+      <div class="ext-grid">
+
+        <!-- 區塊 A -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-red); font-size:0.88rem;">
+            📌 A. 大考最毒陷阱：S₂O₃²⁻ 到底「失 1e⁻」還是「失 8e⁻」？
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            硫代硫酸根（S₂O₃²⁻，S 平均氧化數 <b>+2</b>）會依對手氧化力強弱，決定氧化到哪一階：
+          </p>
+          <div class="reaction-box" style="padding:6px; font-size:0.74rem; line-height:1.62; margin-top:auto;">
+            • <b>遇弱氧化劑（I₂）</b>：氧化至連四硫酸根 <b style="color:var(--chalk-cyan);">S₄O₆²⁻</b>（S 為 +2.5）<br>
+              ⇒ 每莫耳 S₂O₃²⁻ 失 <span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">1e⁻</span>（2S₂O₃²⁻ → S₄O₆²⁻ ＋ 2e⁻）。<br>
+            • <b>遇強氧化劑（Cr₂O₇²⁻、MnO₄⁻、Cl₂、Br₂）</b>：徹底氧化至 <b style="color:var(--chalk-red);">2SO₄²⁻</b>（S 為 +6）<br>
+              ⇒ 每莫耳 S₂O₃²⁻ 失 <span class="cloze" style="color:var(--chalk-red); font-weight:bold;">8e⁻</span>（S₂O₃²⁻ ＋ 5H₂O → 2SO₄²⁻ ＋ 10H⁺ ＋ 8e⁻）！
+          </div>
+        </div>
+
+        <!-- 區塊 B -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-cyan); font-size:0.88rem;">
+            📌 B. 什麼是「一級標準品」？為何 KMnO₄ 一定要先標定？
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            分析化學中，能直接精秤配成準確濃度的物質稱為<b>一級標準品</b>，必須純度高、組成固定、不吸濕、不見光分解。
+          </p>
+          <div class="reaction-box" style="padding:6px; font-size:0.74rem; line-height:1.62; margin-top:auto;">
+            • <b>KMnO₄ 易變質（二級標準品）</b>：4MnO₄⁻ ＋ 2H₂O <span style="color:var(--chalk-yellow);">──光──▶</span> 4MnO₂↓ ＋ 3O₂ ＋ 4OH⁻，故須裝在<b>棕色瓶</b>避光，並以草酸鈉（Na₂C₂O₄）標定。<br>
+            • <b>常見一級標準品</b>：酸鹼用 <b>KHP（鄰苯二甲酸氫鉀）</b>、無水 Na₂CO₃；氧化還原用 <b>Na₂C₂O₄</b>、<b>K₂Cr₂O₇</b>。（註：實務上 NaOH 易吸濕與 CO₂，亦須先標定才作已知標準液使用！）
+          </div>
+        </div>
+
+        <!-- 區塊 C -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-orange); font-size:0.88rem;">
+            📌 C. 兩大強氧化劑滴定比較：KMnO₄ vs K₂Cr₂O₇
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            兩者皆在強酸中氧化弱還原劑，但試劑安定性與酸化條件藏著大考必考差異：
+          </p>
+          <table class="mini-table" style="margin-top:auto;">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>KMnO₄（過錳酸鉀）</th>
+                <th>K₂Cr₂O₇（二鉻酸鉀）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>酸性得 e⁻</b></td>
+                <td style="color:var(--chalk-purple); font-weight:800;">5e⁻（+7 → +2）</td>
+                <td style="color:var(--chalk-orange); font-weight:800;">6e⁻（+6×2 → +3×2）</td>
+              </tr>
+              <tr>
+                <td><b>試劑安定性</b></td>
+                <td>易分解（須先標定）</td>
+                <td style="color:var(--chalk-green); font-weight:800;">極安定（一級標準品）</td>
+              </tr>
+              <tr>
+                <td><b>酸化試劑</b></td>
+                <td style="color:var(--chalk-red); font-weight:800;">限稀 H₂SO₄（禁用 HCl）</td>
+                <td style="color:var(--chalk-cyan); font-weight:800;">可用 H₂SO₄ 或稀 HCl</td>
+              </tr>
+              <tr>
+                <td><b>顏色變化</b></td>
+                <td>紫 → 無色（自身指示劑）</td>
+                <td>橘 → 綠（常需外加指示劑）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 區塊 D -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-purple); font-size:0.88rem;">
+            📌 D. 大考三大經典「反滴定」題型一次打通
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            無論是氧化還原還是酸鹼中和，只要看到「加入過量 A，再用 B 反滴定」，通通套同一套總帳邏輯：
+          </p>
+          <div class="reaction-box" style="padding:6px; font-size:0.74rem; line-height:1.62; margin-top:auto;">
+            • <b>① MnO₄⁻ 過量測 Fe²⁺ / H₂O₂</b>：再用 C₂O₄²⁻ 反滴定 ⇒ <code>n(MnO₄⁻)×5 ＝ n(待測)×失e⁻ ＋ n(C₂O₄²⁻)×2</code>。<br>
+            • <b>② Cr₂O₇²⁻ 過量測 NO₂⁻ / 乙醇（酒測）</b>：乙醇變乙酸失 4e⁻，再用 Fe²⁺（1e⁻）或 S₂O₃²⁻（8e⁻）反滴定。<br>
+            • <b>③ 酸鹼反滴定（測胃藥 / 蛋殼 CaCO₃）</b>：加過量 HCl 溶解，再用 NaOH 反滴定 ⇒ <code>n(H⁺總) ＝ n(待測鹼) ＋ n(NaOH)</code>！
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 展哥講解：連鎖分析與反滴定終極 SOP -->
+      <div style="background: var(--ext-inner-box); border: 1.5px solid var(--chalk-yellow); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+        <div style="font-weight:900; color:var(--chalk-yellow); font-size:0.9rem;">
+          💡 展哥講解：連鎖分析與反滴定「零失誤三步 SOP」
+        </div>
+        <div class="reaction-box" style="padding:7px 8px; font-size:0.76rem; line-height:1.65;">
+          <b>1. 先查角色與產物</b>：確認每個物種的氧化數變化（特別檢查 KMnO₄ 是「酸 5 / 中 3 / 鹼 1」、以及 S₂O₃²⁻ 遇強氧化劑是否「失 8e⁻」）。<br>
+          <b>2. 連鎖逐段推、反滴列總帳</b>：連鎖分析像接力賽一棒算完帶入下一棒；反滴定絕不繞彎，直接列 <code>總氧化劑 Δe ＝ 還原劑 1 Δe ＋ 還原劑 2 Δe</code>。<br>
+          <b>3. 體積統一用 mL（直接算 mmol）</b>：兩邊同時用 <code>M × mL × n(e⁻)</code>，完全免換算成公升，速度加倍、計算零小數點失誤！
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 頁尾版權 -->
+    <div class="footer">
+      <div>展氏新解 · 連鎖分析與反滴定法：KMnO₄ 標定、pH 產物與重鉻酸鉀反滴定</div>
+      <div class="footer-copyright">© 展氏新解 版權所有</div>
+      <div style="font-size:0.78rem; opacity:0.85; margin-top:4px;">
+        👀 累計點閱：<span id="pageViews" style="color:var(--chalk-yellow); font-weight:bold;">1</span> 次
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 隨堂測驗 Modal -->
+  <div id="quizModal" class="quiz-modal">
+    <div class="quiz-card-container">
+      <div class="quiz-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="brand-tag">展氏新解</span>
+          <h2 style="font-size:1.15rem; font-weight:900;">連鎖分析與反滴定即時檢測</h2>
+        </div>
+        <button class="btn" style="background:#dc2626; color:#fff; border:none;" onclick="closeQuiz()">✕ 關閉返回講義</button>
+      </div>
+
+      <div class="quiz-stats-bar">
+        <span>已作答：<b id="answeredCount">0</b> / <span id="totalCount">5</span> 題</span>
+        <span>答對率：<b id="accuracyRate" style="color:var(--chalk-yellow);">0%</b></span>
+        <button class="btn" style="padding:2px 8px; font-size:0.75rem;" onclick="resetQuiz()">🔄 全部重置</button>
+      </div>
+
+      <div id="quizList" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+  </div>
+
+  <script>
+    (function initPageViews() {
+      const STORAGE_KEY = 'zhan_chain_back_titration_views_v1';
+      const el = document.getElementById('pageViews');
+      if (!el) return;
+      let count = 1;
+      try {
+        const prev = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+        count = Number.isFinite(prev) && prev >= 1 ? prev + 1 : 1;
+        localStorage.setItem(STORAGE_KEY, String(count));
+      } catch (err) {
+        count = 1;
+      }
+      el.textContent = String(count);
+    })();
+
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        level: "連鎖標定：酸鹼 × 氧化還原",
+        question: "欲標定未知濃度的 KMnO₄ 溶液：先取某未知濃度草酸（H₂C₂O₄）溶液 20 mL，以 0.20 M 之 NaOH 標準液滴定達當量點需 30 mL；另取同一瓶草酸溶液 25 mL 酸化後，需消耗 15 mL 上述 KMnO₄ 溶液恰達終點。則此 KMnO₄ 的莫耳濃度為何？",
+        options: [
+          "A. 0.05 M",
+          "B. 0.10 M",
+          "C. 0.15 M",
+          "D. 0.20 M",
+          "E. 0.25 M"
+        ],
+        answer: 1,
+        explanation: "【展氏新解解析】：<br>• <b>第一步（酸鹼中和）</b>：H₂C₂O₄ 為二質子酸，n(OH⁻) ＝ n(H⁺) ⇒ 0.20 M × 30 mL × 1 ＝ [H₂C₂O₄] × 20 mL × 2 ⇒ [H₂C₂O₄] ＝ <b>0.15 M</b>。<br>• <b>第二步（氧化還原）</b>：n(KMnO₄) × 5 ＝ n(H₂C₂O₄) × 2 ⇒ [KMnO₄] × 15 mL × 5 ＝ 0.15 M × 25 mL × 2 ⇒ 75 × [KMnO₄] ＝ 7.5 ⇒ [KMnO₄] ＝ <b>0.10 M</b>。故選 B。"
+      },
+      {
+        id: 2,
+        level: "觀念辨析：KMnO₄ 酸鹼度效應",
+        question: "關於過錳酸鉀（KMnO₄）在不同酸鹼環境下與還原劑反應的敘述，下列何者「錯誤」？",
+        options: [
+          "A. 強酸性環境中，主要還原產物為無色的 Mn²⁺，每莫耳 MnO₄⁻ 獲得 5 莫耳電子",
+          "B. 中性或弱酸性環境中，主要還原產物為褐色的 MnO₂ 沉澱，每莫耳 MnO₄⁻ 獲得 3 莫耳電子",
+          "C. 強鹼性環境中，主要還原產物為綠色的 MnO₄²⁻，每莫耳 MnO₄⁻ 獲得 1 莫耳電子",
+          "D. 進行草酸滴定時若忘記加入稀硫酸導致酸度不足，瓶中容易出現褐色 MnO₂ 混濁而干擾終點",
+          "E. 將等莫耳數的 KMnO₄ 分別在強酸性、中性與強鹼性中完全還原，其能氧化同一還原劑的莫耳數比為 1 : 3 : 5"
+        ],
+        answer: 4,
+        explanation: "【展氏新解解析】：<br>• 牢記「<b>酸五無、中三褐、鹼一綠</b>」：每莫耳 KMnO₄ 在強酸性得 <b>5e⁻</b>、中性得 <b>3e⁻</b>、強鹼性得 <b>1e⁻</b>。<br>• 因此等莫耳數的 KMnO₄ 所能氧化同一還原劑的莫耳數比應為 <b>5 : 3 : 1</b>（強酸性氧化當量最大），而非 1 : 3 : 5。故錯誤選項為 E。"
+      },
+      {
+        id: 3,
+        level: "反滴定實戰：MnO₄⁻ 測 Fe²⁺",
+        question: "取未知濃度的 FeSO₄ 酸性溶液 20 mL，加入過量的 0.04 M KMnO₄ 標準液 15 mL 使溶液呈紫色，再以 0.05 M 的草酸鈉（Na₂C₂O₄）溶液反滴定至紫色剛好褪去，共消耗 10 mL。則原溶液中 [Fe²⁺] 為何？",
+        options: [
+          "A. 0.05 M",
+          "B. 0.10 M",
+          "C. 0.15 M",
+          "D. 0.20 M",
+          "E. 0.25 M"
+        ],
+        answer: 1,
+        explanation: "【展氏新解解析】：<br>• 直接列電子總帳：<b>氧化劑總得 e⁻ ＝ Fe²⁺ 失 e⁻ ＋ C₂O₄²⁻ 失 e⁻</b>。<br>• (0.04 M × 15 mL × 5) ＝ ([Fe²⁺] × 20 mL × 1) ＋ (0.05 M × 10 mL × 2)<br>• 3.0 ＝ 20 × [Fe²⁺] ＋ 1.0 ⇒ 20 × [Fe²⁺] ＝ 2.0 ⇒ [Fe²⁺] ＝ <b>0.10 M</b>。故選 B。"
+      },
+      {
+        id: 4,
+        level: "魔王計算：Cr₂O₇²⁻ 反滴定 NO₂⁻",
+        question: "在酸性環境中，取未知濃度的亞硝酸鈉（NaNO₂）溶液 20 mL，加入 0.10 M 之 K₂Cr₂O₇ 溶液 15 mL 反應後呈橘色（過量），再以 0.05 M 的 Na₂S₂O₃ 溶液反滴定至恰變綠色，消耗 2.5 mL（已知 S₂O₃²⁻ 被 Cr₂O₇²⁻ 氧化成 SO₄²⁻，NO₂⁻ 氧化成 NO₃⁻）。則原溶液中 [NO₂⁻] 為何？",
+        options: [
+          "A. 0.10 M",
+          "B. 0.15 M",
+          "C. 0.20 M",
+          "D. 0.22 M",
+          "E. 0.40 M"
+        ],
+        answer: 2,
+        explanation: "【展氏新解解析】：<br>• 確認電子數：Cr₂O₇²⁻ → 2Cr³⁺（得 <b>6e⁻</b>）；NO₂⁻ → NO₃⁻（失 <b>2e⁻</b>）；S₂O₃²⁻ → 2SO₄²⁻（S 由 +2 升至 +6，2 個 S 共失 <b>8e⁻</b>！）。<br>• 列電子總帳：(0.10 × 15 × 6) ＝ ([NO₂⁻] × 20 × 2) ＋ (0.05 × 2.5 × 8)<br>• 9.0 ＝ 40 × [NO₂⁻] ＋ 1.0 ⇒ 40 × [NO₂⁻] ＝ 8.0 ⇒ [NO₂⁻] ＝ <b>0.20 M</b>。故選 C。"
+      },
+      {
+        id: 5,
+        level: "觀念總結：S₂O₃²⁻ 與強氧化劑",
+        question: "比較硫代硫酸根（S₂O₃²⁻）分別與弱氧化劑 I₂、以及強氧化劑酸性 Cr₂O₇²⁻ 反應時的差異，下列敘述何者正確？",
+        options: [
+          "A. 兩者反應後，硫的最終氧化產物皆為連四硫酸根（S₄O₆²⁻）",
+          "B. 與 I₂ 反應時每莫耳 S₂O₃²⁻ 失 2e⁻；與 Cr₂O₇²⁻ 反應時失 4e⁻",
+          "C. 與 I₂ 反應生成 S₄O₆²⁻（每莫耳 S₂O₃²⁻ 失 1e⁻）；與 Cr₂O₇²⁻ 反應生成 SO₄²⁻（每莫耳 S₂O₃²⁻ 失 8e⁻）",
+          "D. 欲消耗相同莫耳數的 S₂O₃²⁻，所需的 Cr₂O₇²⁻ 與 I₂ 莫耳數比為 3 : 1",
+          "E. K₂Cr₂O₇ 與 KMnO₄ 一樣極不安定、見光易分解，故不可作為一級標準品"
+        ],
+        answer: 2,
+        explanation: "【展氏新解解析】：<br>• S₂O₃²⁻ 遇弱氧化劑 I₂ 僅氧化至 S₄O₆²⁻（S：+2 → +2.5，每莫耳 S₂O₃²⁻ 失 <b>1e⁻</b>）；遇強氧化劑 Cr₂O₇²⁻ 則徹底氧化至 2SO₄²⁻（S：+2 → +6，每莫耳 S₂O₃²⁻ 失 <b>8e⁻</b>）。<br>• 選項 D 修正：消耗 1 mol S₂O₃²⁻ 需 (8/6)＝4/3 mol Cr₂O₇²⁻ 與 1/2 mol I₂，莫耳比為 8 : 3；選項 E 修正：K₂Cr₂O₇ 性質安定，可作為一級標準品。故選 C。"
+      }
+    ];
+
+    const userAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quizList');
+      container.innerHTML = '';
+      document.getElementById('totalCount').innerText = QUESTION_BANK.length;
+
+      QUESTION_BANK.forEach((q, idx) => {
+        const qCard = document.createElement('div');
+        qCard.className = 'question-block';
+
+        let optsHtml = q.options.map((opt, optIdx) => `
+          <button class="opt-btn" id="btn_${q.id}_${optIdx}" onclick="selectAnswer(${q.id}, ${optIdx}, ${q.answer})">
+            ${opt}
+          </button>
+        `).join('');
+
+        qCard.innerHTML = `
+          <div>
+            <span class="q-badge">${q.level}</span>
+            <div style="font-weight: 800; font-size: 0.92rem; line-height: 1.5; margin-top: 4px;">第 ${idx + 1} 題：${q.question}</div>
+          </div>
+          <div class="option-list">${optsHtml}</div>
+          <div class="expl-box" id="expl_${q.id}">${q.explanation}</div>
+        `;
+        container.appendChild(qCard);
+      });
+      updateStats();
+    }
+
+    function selectAnswer(qid, selectedIdx, correctIdx) {
+      if (userAnswers[qid] !== undefined) return;
+      userAnswers[qid] = selectedIdx;
+      const q = QUESTION_BANK.find(item => item.id === qid);
+
+      q.options.forEach((_, optIdx) => {
+        const btn = document.getElementById(`btn_${qid}_${optIdx}`);
+        btn.disabled = true;
+        if (optIdx === correctIdx) {
+          btn.classList.add('correct');
+          btn.innerHTML += ' ✓ (正確)';
+        }
+      });
+
+      if (selectedIdx !== correctIdx) {
+        const wrongBtn = document.getElementById(`btn_${qid}_${selectedIdx}`);
+        wrongBtn.classList.add('wrong');
+        wrongBtn.innerHTML += ' ✕ (您的選擇)';
+      }
+
+      document.getElementById(`expl_${qid}`).classList.add('show');
+      updateStats();
+    }
+
+    function updateStats() {
+      const answeredKeys = Object.keys(userAnswers);
+      const answeredCount = answeredKeys.length;
+      document.getElementById('answeredCount').innerText = answeredCount;
+
+      let correctCount = 0;
+      answeredKeys.forEach(qid => {
+        const q = QUESTION_BANK.find(item => item.id == qid);
+        if (userAnswers[qid] === q.answer) {
+          correctCount++;
+        }
+      });
+
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      document.getElementById('accuracyRate').innerText = accuracy + '%';
+    }
+
+    function resetQuiz() {
+      Object.keys(userAnswers).forEach(key => delete userAnswers[key]);
+      renderQuiz();
+    }
+
+    function openQuiz() {
+      document.getElementById('quizModal').classList.add('active');
+      renderQuiz();
+    }
+
+    function closeQuiz() {
+      document.getElementById('quizModal').classList.remove('active');
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('theme-paper');
+    }
+
+    function toggleCloze() {
+      document.body.classList.toggle('cloze-mode');
+      document.querySelectorAll('.cloze').forEach(el => el.classList.remove('revealed'));
+    }
+
+    document.addEventListener('click', function(e) {
+      if (!document.body.classList.contains('cloze-mode')) return;
+      const clozeTarget = e.target.closest('.cloze');
+      if (clozeTarget) {
+        e.stopPropagation();
+        clozeTarget.classList.toggle('revealed');
+      }
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
