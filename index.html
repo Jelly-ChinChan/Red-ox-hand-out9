@@ -94,6 +94,25 @@
       white-space: nowrap;
     }
 
+    /* 板書底線樣式 */
+    .chalk-u {
+      display: inline-block;
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 2px;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .board-tag-box {
+      display: inline-block;
+      border: 1.5px solid currentColor;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-weight: 900;
+      font-size: 0.78rem;
+      line-height: 1.3;
+    }
+
     .toolbar {
       width: 100%;
       max-width: 1680px;
@@ -203,13 +222,14 @@
     }
 
     .badge-pill {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       background: var(--highlight-bg);
       color: var(--chalk-yellow);
-      padding: 3px 8px;
-      border-radius: 20px;
+      padding: 4px 10px;
+      border-radius: 12px;
       border: 1px solid var(--chalk-yellow);
       font-weight: 700;
+      line-height: 1.45;
     }
 
     /* 4 欄大黑板架構 */
@@ -253,7 +273,7 @@
       padding: 8px;
       border-radius: 5px;
       font-size: 0.8rem;
-      line-height: 1.55;
+      line-height: 1.58;
     }
 
     .sub-head {
@@ -274,6 +294,122 @@
       font-size: 0.75rem;
       line-height: 1.58;
       letter-spacing: -0.2px;
+    }
+
+    /* ===== 板書垂直對齊專用排版系統 ===== */
+    .eq-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* 欄位一：比例式垂直對齊 (NaOH : H2C2O4 = 2 : 1) */
+    .ratio-grid {
+      display: grid;
+      grid-template-columns: minmax(82px, auto) 12px minmax(88px, auto) 16px minmax(52px, auto);
+      align-items: end;
+      row-gap: 4px;
+      column-gap: 2px;
+      font-size: clamp(0.7rem, 2.5vw, 0.77rem);
+      white-space: nowrap;
+      margin-top: 4px;
+    }
+    .ratio-grid .c-center { text-align: center; }
+    .ratio-grid .c-left { text-align: left; }
+    .ratio-grid .sup-note {
+      display: block;
+      font-size: 0.65rem;
+      line-height: 1.1;
+      opacity: 0.92;
+      margin-bottom: 1px;
+    }
+
+    .step-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .eq-pair-stack {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .eq-stack-item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.12;
+    }
+    .eq-stack-sub {
+      font-size: 0.63rem;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+
+    /* 欄位二：KMnO4 三行酸鹼反應對齊 */
+    .ph-eq-grid {
+      display: grid;
+      grid-template-columns: auto auto auto auto auto auto;
+      align-items: center;
+      row-gap: 7px;
+      column-gap: 5px;
+      font-size: clamp(0.69rem, 2.5vw, 0.76rem);
+      white-space: nowrap;
+    }
+    .ph-eq-grid .ph-label {
+      font-weight: 800;
+      text-align: right;
+      padding-right: 2px;
+    }
+    .ph-eq-grid .ph-cell { text-align: center; }
+    .ph-eq-grid .ph-prod { text-align: left; font-weight: 800; }
+    .ox-tag {
+      display: block;
+      font-size: 0.62rem;
+      line-height: 1.05;
+      opacity: 0.88;
+      font-weight: 700;
+    }
+
+    /* 欄位三 & 欄位四：反滴定三項電子總帳對齊 */
+    .back-eq-grid {
+      display: grid;
+      grid-template-columns: minmax(88px, 1fr) 14px minmax(88px, 1fr) 14px minmax(84px, 1fr);
+      align-items: center;
+      row-gap: 5px;
+      column-gap: 2px;
+      text-align: center;
+      font-size: clamp(0.63rem, 2.25vw, 0.73rem);
+      white-space: nowrap;
+    }
+    .back-eq-grid .eq-hd {
+      font-size: clamp(0.62rem, 2.15vw, 0.7rem);
+      font-weight: 800;
+      padding-bottom: 3px;
+      border-bottom: 1px dashed var(--card-border);
+    }
+    .back-eq-grid .eq-op {
+      font-weight: 900;
+      color: var(--chalk-yellow);
+    }
+    .back-eq-grid .eq-mark {
+      font-size: 0.66rem;
+      font-weight: 900;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 8px;
+    }
+    .back-eq-grid .eq-half {
+      font-size: 0.64rem;
+      opacity: 0.92;
+      padding-top: 2px;
+      border-top: 1px dotted var(--card-border);
     }
 
     .note-pill {
@@ -358,7 +494,7 @@
       color: transparent !important;
       text-shadow: none !important;
       border-radius: 4px;
-      padding: 0 5px;
+      padding: 0 4px;
       margin: 0 1px;
       cursor: pointer !important;
       user-select: none;
@@ -366,6 +502,7 @@
       display: inline-block;
       vertical-align: baseline;
       min-width: 1.5em;
+      text-align: center;
     }
     body.cloze-mode.theme-paper .cloze { background: #cbd5e1 !important; border: 1px dashed #475569 !important; }
     body.cloze-mode .cloze.revealed {
@@ -478,85 +615,127 @@
         </div>
 
         <div class="section-box" style="border-left-color: var(--chalk-cyan);">
-          <div class="sub-head" style="color:var(--chalk-cyan);">1. 為什麼 KMnO₄ 配好後濃度不準，需要被「標定」？</div>
-          <div style="font-size:0.76rem; line-height:1.58;">
-            • <b class="chem-nowrap" style="color:var(--chalk-purple);">KMnO₄</b> 反應性大、易變質，配成後濃度不準，須先<span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">標定</span>。<br>
-            • <b>板書例 1</b>：① 以 <b>50 mL</b> 草酸標定 KMnO₄ 需 <b>10 mL</b> 達當量點；② 取<b>標籤掉落的 10 mL</b> 上述草酸，以 <b>0.1 M NaOH</b> 滴定需 <b>20 mL</b>（加<span class="cloze" style="color:var(--chalk-pink); font-weight:bold;">酚酞</span>）。
+          <div class="sub-head" style="color:var(--chalk-cyan);">1. KMnO₄ 由於反應性大易變質，所配成的濃度不準，需要被「<span class="cloze" style="color:var(--chalk-yellow);">標定</span>」</div>
+          <div style="font-size:0.76rem; line-height:1.62;">
+            ① 以 <b>50 mL</b> 草酸（<span class="chem-nowrap" style="color:var(--chalk-cyan);">H₂C₂O₄</span>）標定 <span class="chem-nowrap" style="color:var(--chalk-purple);">KMnO₄</span> 需 <b>10 mL</b> 達當量點<br>
+            ② 取<b>標籤掉落的 10 mL</b> 上述草酸，以 <b>0.1 M <span class="chem-nowrap" style="color:var(--chalk-green);">NaOH</span></b>（一級標準品）滴定需 <b>20 mL</b>（加<span class="cloze" style="color:var(--chalk-pink); font-weight:bold;">酚酞</span>）<br>
+            則標定後 <b>[KMnO₄] ＝ <span class="cloze gold-val chalk-u">0.2</span> M</b>
           </div>
         </div>
 
-        <!-- 內嵌 SVG 1：雙階段連鎖標定流程圖 -->
+        <!-- 內嵌 SVG 1：雙階段連鎖標定裝置圖 -->
         <div class="diagram-slot">
-          <svg viewBox="0 0 330 226" role="img" aria-label="連鎖分析雙階段標定圖：左為 0.1M 氫氧化鈉 20mL 以酚酞指示劑中和標籤掉落的 10mL 草酸求出 0.1M，右為過錳酸鉀 10mL 氧化還原滴定 50mL 草酸求出過錳酸鉀為 0.2M">
+          <svg viewBox="0 0 330 162" role="img" aria-label="連鎖分析雙階段裝置圖：左為 0.1M 氫氧化鈉 20mL 以酚酞中和標籤掉落 10mL 草酸求出 0.1M，右為過錳酸鉀 10mL 滴定 50mL 草酸求出 0.2M">
             <defs>
               <marker id="arr-chain-yel" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-yellow)" />
               </marker>
             </defs>
 
-            <!-- 左卡片外框：步驟 1 酸鹼中和 -->
-            <rect x="6" y="6" width="142" height="214" rx="7" fill="rgba(134,239,172,0.05)" stroke="var(--chalk-green)" stroke-width="1.2" />
-            <text x="77" y="21" text-anchor="middle" class="svg-text" style="fill:var(--chalk-green); font-size:9.8px;">① 酸鹼中和（OH⁻＝H⁺）</text>
+            <!-- 頂部橫條：電子秤配製 KMnO4 = ? M -->
+            <rect x="6" y="4" width="318" height="22" rx="5" fill="rgba(192,132,252,0.12)" stroke="var(--chalk-purple)" stroke-width="1" />
+            <text x="165" y="19" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-purple); font-size:9px; font-weight:800;">⚖️ 秤重配製 KMnO₄ ＝ ? M（易變質濃度不準，先求草酸再標定）</text>
 
-            <!-- 滴定管（左：NaOH） -->
-            <rect x="30" y="29" width="10" height="44" fill="none" stroke="var(--text-sub)" stroke-width="1.3" />
-            <rect x="31" y="36" width="8" height="36" fill="rgba(134,239,172,0.45)" />
-            <line x1="28" y1="76" x2="42" y2="76" stroke="var(--text-sub)" stroke-width="1.8" />
-            <path d="M 32 73 L 35 86 L 38 73" fill="none" stroke="var(--text-sub)" stroke-width="1.2" />
-            <text x="48" y="42" class="svg-chem" style="fill:var(--chalk-green); font-size:9.8px;">NaOH</text>
-            <text x="48" y="55" class="svg-text-sub" style="font-size:8.4px;">0.1 M · 20 mL</text>
-            <text x="48" y="69" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.4px; font-weight:800;">計量比 2 : 1</text>
+            <!-- 左半：酸鹼中和裝置 -->
+            <rect x="6" y="32" width="142" height="124" rx="6" fill="rgba(134,239,172,0.05)" stroke="var(--chalk-green)" stroke-width="1.1" />
+            <rect x="24" y="40" width="9" height="38" fill="none" stroke="var(--text-sub)" stroke-width="1.2" />
+            <rect x="25" y="47" width="7" height="30" fill="rgba(134,239,172,0.45)" />
+            <path d="M 26 78 L 28.5 89 L 31 78" fill="none" stroke="var(--text-sub)" stroke-width="1.1" />
+            <text x="41" y="54" class="svg-chem" style="fill:var(--chalk-green); font-size:10px;">NaOH</text>
+            <text x="41" y="68" class="svg-text-sub" style="font-size:8.6px;">0.1 M · 20 mL</text>
 
-            <!-- 錐形瓶（左：標籤掉落 H2C2O4 10mL） -->
-            <path d="M 30 96 L 40 96 L 40 107 L 53 134 L 17 134 L 30 107 Z" fill="rgba(255,255,255,0.05)" stroke="var(--chalk-cyan)" stroke-width="1.4" />
-            <path d="M 24 120 L 46 120 L 51 132 L 19 132 Z" fill="rgba(103,232,249,0.22)" />
-            <text x="58" y="109" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.2px;">H₂C₂O₄ (?M)</text>
-            <text x="58" y="122" class="svg-text-sub" style="font-size:8.2px;">標籤掉落 10mL</text>
-            <text x="77" y="151" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-pink); font-size:8.6px; font-weight:800;">＋酚酞指示劑（變粉紅）</text>
-
-            <!-- 左下結論 -->
-            <rect x="14" y="162" width="126" height="48" rx="5" fill="rgba(103,232,249,0.14)" stroke="var(--chalk-cyan)" stroke-width="1" />
-            <text x="77" y="180" text-anchor="middle" class="svg-text-sub" style="font-size:8.4px;">先求草酸真實濃度</text>
-            <text x="77" y="200" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10.5px;">[H₂C₂O₄]＝0.1 M</text>
+            <!-- 左錐形瓶 -->
+            <path d="M 24 96 L 33 96 L 33 105 L 44 128 L 13 128 L 24 105 Z" fill="rgba(255,255,255,0.05)" stroke="var(--chalk-cyan)" stroke-width="1.3" />
+            <path d="M 19 116 L 38 116 L 42 126 L 15 126 Z" fill="rgba(103,232,249,0.22)" />
+            <text x="49" y="109" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.3px;">H₂C₂O₄ (?M)</text>
+            <text x="49" y="122" class="svg-text-sub" style="font-size:8.3px;">標籤掉落 10 mL</text>
+            <text x="77" y="146" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-pink); font-size:8.6px; font-weight:800;">＋酚酞指示劑 ⇒ 0.1 M</text>
 
             <!-- 中間串聯箭頭 -->
-            <line x1="150" y1="186" x2="178" y2="186" stroke="var(--chalk-yellow)" stroke-width="2" marker-end="url(#arr-chain-yel)" />
-            <text x="165" y="177" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.4px; font-weight:800;">帶入</text>
+            <line x1="150" y1="112" x2="178" y2="112" stroke="var(--chalk-yellow)" stroke-width="2" marker-end="url(#arr-chain-yel)" />
+            <text x="164" y="103" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.5px; font-weight:800;">帶入</text>
 
-            <!-- 右卡片外框：步驟 2 氧化還原 -->
-            <rect x="182" y="6" width="142" height="214" rx="7" fill="rgba(192,132,252,0.08)" stroke="var(--chalk-purple)" stroke-width="1.2" />
-            <text x="253" y="21" text-anchor="middle" class="svg-text" style="fill:var(--chalk-purple); font-size:9.8px;">② 氧化還原（Δe 守恆）</text>
+            <!-- 右半：氧化還原裝置 -->
+            <rect x="182" y="32" width="142" height="124" rx="6" fill="rgba(192,132,252,0.07)" stroke="var(--chalk-purple)" stroke-width="1.1" />
+            <rect x="200" y="40" width="9" height="38" fill="none" stroke="var(--text-sub)" stroke-width="1.2" />
+            <rect x="201" y="47" width="7" height="30" fill="rgba(147,51,234,0.88)" />
+            <path d="M 202 78 L 204.5 89 L 207 78" fill="none" stroke="var(--text-sub)" stroke-width="1.1" />
+            <text x="217" y="54" class="svg-chem" style="fill:var(--chalk-purple); font-size:10px;">KMnO₄</text>
+            <text x="217" y="68" class="svg-text-sub" style="font-size:8.6px;">__ M · 10 mL</text>
 
-            <!-- 滴定管（右：KMnO4） -->
-            <rect x="206" y="29" width="10" height="44" fill="none" stroke="var(--text-sub)" stroke-width="1.3" />
-            <rect x="207" y="36" width="8" height="36" fill="rgba(147,51,234,0.88)" />
-            <line x1="204" y1="76" x2="218" y2="76" stroke="var(--text-sub)" stroke-width="1.8" />
-            <path d="M 208 73 L 211 86 L 214 73" fill="none" stroke="var(--text-sub)" stroke-width="1.2" />
-            <text x="223" y="42" class="svg-chem" style="fill:var(--chalk-purple); font-size:9.8px;">KMnO₄</text>
-            <text x="223" y="55" class="svg-text-sub" style="font-size:8.4px;">? M · 10 mL</text>
-            <text x="223" y="69" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.4px; font-weight:800;">5e⁻/2e⁻ → 2:5</text>
-
-            <!-- 錐形瓶（右：H2C2O4 50mL） -->
-            <path d="M 206 96 L 216 96 L 216 107 L 229 134 L 193 134 L 206 107 Z" fill="rgba(255,255,255,0.05)" stroke="var(--chalk-cyan)" stroke-width="1.4" />
-            <path d="M 200 120 L 222 120 L 227 132 L 195 132 Z" fill="rgba(103,232,249,0.22)" />
-            <text x="234" y="109" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.2px;">0.1M 草酸</text>
-            <text x="234" y="122" class="svg-text-sub" style="font-size:8.4px;">取 50 mL</text>
-            <text x="253" y="151" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-cyan); font-size:8.3px; font-weight:800;">C₂O₄²⁻(+3×2)→2CO₂(+4×2)</text>
-
-            <!-- 右下結論 -->
-            <rect x="190" y="162" width="126" height="48" rx="5" fill="rgba(192,132,252,0.16)" stroke="var(--chalk-purple)" stroke-width="1" />
-            <text x="253" y="180" text-anchor="middle" class="svg-text-sub" style="font-size:8.4px;">完成標定！</text>
-            <text x="253" y="200" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10.5px;">[KMnO₄]＝0.2 M</text>
+            <!-- 右錐形瓶 -->
+            <path d="M 200 96 L 209 96 L 209 105 L 220 128 L 189 128 L 200 105 Z" fill="rgba(255,255,255,0.05)" stroke="var(--chalk-cyan)" stroke-width="1.3" />
+            <path d="M 195 116 L 214 116 L 218 126 L 191 126 Z" fill="rgba(103,232,249,0.22)" />
+            <text x="225" y="109" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.3px;">H₂C₂O₄ (0.1M)</text>
+            <text x="225" y="122" class="svg-text-sub" style="font-size:8.3px;">取 50 mL</text>
+            <text x="253" y="146" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.8px; font-weight:800;">標定完成 ⇒ 0.2 M</text>
           </svg>
-          <div class="diagram-caption">圖 1：先以 NaOH（酚酞）標定未知草酸，再以草酸標定 KMnO₄</div>
+          <div class="diagram-caption">圖 1：左（酸鹼中和）先求草酸濃度，再帶入右（氧化還原）標定 KMnO₄</div>
         </div>
 
-        <div class="reaction-box" style="border-left: 3px solid var(--chalk-yellow); font-size:0.74rem; line-height:1.58;">
-          <b style="color:var(--chalk-yellow);">【連鎖計算步驟】</b><br>
-          • <b>酸鹼中和</b>（OH⁻ mol ＝ H⁺ mol，<b>2 : 1</b>）：<br>
-            (0.1 M × 20 mL) : ([H₂C₂O₄] × 10 mL) ＝ 2 : 1 ⇒ <span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">0.1 M</span><br>
-          • <b>氧化還原</b>（氧化劑 Δe ＝ 還原劑 Δe，<b>2 : 5</b>）：<br>
-            ([KMnO₄] × 10 mL) : (0.1 M × 50 mL) ＝ 2 : 5 ⇒ <span class="cloze gold-val">0.2 M</span>
+        <!-- 板書垂直對齊計算盒 1：酸鹼中和 -->
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-green);">
+          <div class="step-header-row">
+            <span class="board-tag-box" style="color:var(--chalk-green);">酸鹼中和</span>
+            <span class="eq-pair-stack">
+              <span class="eq-stack-item"><span style="color:var(--chalk-green);">OH⁻</span><span class="eq-stack-sub">mol</span></span>
+              <span>＝</span>
+              <span class="eq-stack-item"><span style="color:var(--chalk-cyan);">H⁺</span><span class="eq-stack-sub">mol</span></span>
+            </span>
+          </div>
+          <div class="eq-scroll">
+            <div class="ratio-grid">
+              <div class="c-center" style="color:var(--chalk-green); font-weight:800;">NaOH</div>
+              <div class="c-center">:</div>
+              <div class="c-center" style="color:var(--chalk-cyan); font-weight:800;">H₂C₂O₄</div>
+              <div class="c-center">＝</div>
+              <div class="c-center"><span class="chalk-u" style="color:var(--chalk-yellow);">2</span> : <span class="chalk-u" style="color:var(--chalk-yellow);">1</span></div>
+
+              <div class="c-center">0.1M×20mL</div>
+              <div class="c-center">:</div>
+              <div class="c-center">[　]×10mL</div>
+              <div class="c-center">＝</div>
+              <div class="c-center">2 : 1</div>
+            </div>
+          </div>
+          <div style="margin-top:5px; padding-top:4px; border-top:1px dashed var(--card-border); font-weight:800;">
+            ⇒ [H₂C₂O₄] ＝ <span class="cloze chalk-u" style="color:var(--chalk-cyan);">0.1</span> M <span style="font-size:0.68rem; color:var(--text-sub);">（帶入下方氧化還原）</span>
+          </div>
+        </div>
+
+        <!-- 板書垂直對齊計算盒 2：氧化還原 -->
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-purple);">
+          <div class="step-header-row">
+            <span class="board-tag-box" style="color:var(--chalk-purple);">氧化還原</span>
+            <span class="eq-pair-stack">
+              <span class="eq-stack-item"><span style="color:var(--chalk-purple);">氧化劑</span><span class="eq-stack-sub">Δe</span></span>
+              <span>＝</span>
+              <span class="eq-stack-item"><span style="color:var(--chalk-cyan);">還原劑</span><span class="eq-stack-sub">Δe</span></span>
+            </span>
+          </div>
+          <div class="eq-scroll">
+            <div class="ratio-grid">
+              <div class="c-center" style="color:var(--chalk-purple); font-weight:800;">
+                <span class="sup-note" style="color:var(--chalk-yellow);">5e⁻</span>KMnO₄
+              </div>
+              <div class="c-center">:</div>
+              <div class="c-center" style="color:var(--chalk-cyan); font-weight:800;">
+                <span class="sup-note" style="color:var(--chalk-yellow);">2e⁻</span>H₂C₂O₄
+              </div>
+              <div class="c-center">＝</div>
+              <div class="c-center"><span class="chalk-u" style="color:var(--chalk-yellow);">2</span> : <span class="chalk-u" style="color:var(--chalk-yellow);">5</span></div>
+
+              <div class="c-center"><span class="chalk-u" style="color:var(--chalk-purple);">　?　</span>×10</div>
+              <div class="c-center">:</div>
+              <div class="c-center"><span class="chalk-u" style="color:var(--chalk-cyan);">0.1</span>×50</div>
+              <div class="c-center">＝</div>
+              <div class="c-center">2 : 5</div>
+            </div>
+          </div>
+          <div style="margin-top:5px; padding-top:4px; border-top:1px dashed var(--card-border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+            <span style="font-weight:800;">⇒ [KMnO₄] ＝ <span class="cloze gold-val chalk-u">0.2</span> M</span>
+            <span style="font-size:0.68rem; color:var(--chalk-cyan);">C₂O₄²⁻<sub style="color:var(--chalk-yellow);">(+3×2)</sub> → 2CO₂<sub style="color:var(--chalk-yellow);">(+4×2)</sub></span>
+          </div>
         </div>
 
         <div class="note-pill">
@@ -572,15 +751,46 @@
         </div>
 
         <div class="section-box" style="border-left-color: var(--chalk-purple);">
-          <div class="sub-head" style="color:var(--chalk-purple);">2. 為什麼 KMnO₄ 在「酸度不足」時會出事？</div>
-          <div style="font-size:0.76rem; line-height:1.55;">
-            KMnO₄ 酸度不足會發生其它反應，產生 <b class="chem-nowrap">Mn²⁺</b>、<b class="chem-nowrap">MnO₂</b>、<b class="chem-nowrap">MnO₄²⁻</b> 等不同產物，不只顏色混雜，連<span class="cloze" style="color:var(--chalk-orange); font-weight:bold;">每莫耳轉移電子數</span>都不同！
+          <div class="sub-head" style="color:var(--chalk-purple);">2. KMnO₄ 在酸度不足會發生其它反應</div>
+          <div style="font-size:0.76rem; line-height:1.58;">
+            產物有 <b class="chem-nowrap" style="color:var(--chalk-cyan);">Mn²⁺</b>、<b class="chem-nowrap" style="color:var(--chalk-orange);">MnO₂</b>、<b class="chem-nowrap" style="color:var(--chalk-green);">MnO₄²⁻</b>，不同酸鹼環境不只顏色不同，連<span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">每莫耳得電子數</span>也會改變！
           </div>
         </div>
 
-        <!-- 內嵌 SVG 2：MnO4- 在酸性、中性/弱酸、鹼性的三路分流圖 -->
+        <!-- 板書垂直對齊：三環境還原半反應（完全貼合黑板三列對齊） -->
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-yellow);">
+          <div class="eq-scroll">
+            <div class="ph-eq-grid">
+              <!-- 酸性 -->
+              <div class="ph-label" style="color:var(--chalk-cyan);">酸性：</div>
+              <div class="ph-cell" style="color:var(--chalk-purple); font-weight:800;">MnO₄⁻<span class="ox-tag">+7</span></div>
+              <div class="ph-cell">＋ H⁺</div>
+              <div class="ph-cell">＋ <span class="cloze" style="color:var(--chalk-yellow); font-weight:800;">5e⁻</span></div>
+              <div class="ph-cell">→</div>
+              <div class="ph-prod" style="color:var(--chalk-cyan);">Mn²⁺ <span style="font-size:0.68rem; opacity:0.9;">無色</span><span class="ox-tag">+2</span></div>
+
+              <!-- 弱酸或中性 -->
+              <div class="ph-label" style="color:var(--chalk-orange);">弱酸或中性：</div>
+              <div class="ph-cell" style="color:var(--chalk-purple); font-weight:800;">MnO₄⁻<span class="ox-tag">+7</span></div>
+              <div class="ph-cell">＋ H⁺</div>
+              <div class="ph-cell">＋ <span class="cloze" style="color:var(--chalk-yellow); font-weight:800;">3e⁻</span></div>
+              <div class="ph-cell">→</div>
+              <div class="ph-prod" style="color:var(--chalk-orange);">MnO₂ <span style="font-size:0.68rem; opacity:0.9;">棕</span><span class="ox-tag">+4</span></div>
+
+              <!-- 鹼性 -->
+              <div class="ph-label" style="color:var(--chalk-green);">鹼性：</div>
+              <div class="ph-cell" style="color:var(--chalk-purple); font-weight:800;">MnO₄⁻<span class="ox-tag">+7</span></div>
+              <div class="ph-cell" style="opacity:0.35;">—</div>
+              <div class="ph-cell">＋ <span class="cloze" style="color:var(--chalk-yellow); font-weight:800;">1e⁻</span></div>
+              <div class="ph-cell">→</div>
+              <div class="ph-prod" style="color:var(--chalk-green);">MnO₄²⁻ <span style="font-size:0.68rem; opacity:0.9;">綠</span><span class="ox-tag">+6</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 內嵌 SVG 2：MnO4- 在酸性、弱酸/中性、鹼性的三路分流視覺化 -->
         <div class="diagram-slot">
-          <svg viewBox="0 0 330 208" role="img" aria-label="過錳酸根在不同酸鹼環境下的還原產物與電子數：強酸性變無色錳離子得5電子，弱酸或中性變棕色二氧化錳得3電子，強鹼性變綠色錳酸根得1電子">
+          <svg viewBox="0 0 330 186" role="img" aria-label="過錳酸根在不同酸鹼環境下的還原顏色與電子數對照圖：酸性無色得5電子，弱酸或中性棕色二氧化錳得3電子，鹼性綠色錳酸根得1電子">
             <defs>
               <marker id="arr-ph-cyn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-cyan)" />
@@ -594,74 +804,43 @@
             </defs>
 
             <!-- 左側來源：MnO4- -->
-            <rect x="6" y="70" width="70" height="68" rx="8" fill="rgba(147, 51, 234, 0.3)" stroke="var(--chalk-purple)" stroke-width="1.6" />
-            <text x="41" y="96" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-purple); font-size:12px;">MnO₄⁻</text>
-            <text x="41" y="113" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9.5px; font-weight:800;">Mn ＝ +7</text>
-            <text x="41" y="128" text-anchor="middle" class="svg-text-sub" style="font-size:8.8px;">(深紫色)</text>
+            <rect x="6" y="58" width="68" height="68" rx="8" fill="rgba(147, 51, 234, 0.3)" stroke="var(--chalk-purple)" stroke-width="1.6" />
+            <text x="40" y="84" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-purple); font-size:12px;">MnO₄⁻</text>
+            <text x="40" y="101" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9.3px; font-weight:800;">Mn ＝ +7</text>
+            <text x="40" y="116" text-anchor="middle" class="svg-text-sub" style="font-size:8.6px;">(深紫色)</text>
 
-            <!-- 分支 1：強酸性 -->
-            <path d="M 76 86 L 102 36 L 136 36" fill="none" stroke="var(--chalk-cyan)" stroke-width="1.6" marker-end="url(#arr-ph-cyn)" />
-            <text x="106" y="29" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-cyan); font-size:8.8px; font-weight:800;">強酸性</text>
-            <rect x="140" y="10" width="184" height="54" rx="6" fill="rgba(103,232,249,0.1)" stroke="var(--chalk-cyan)" stroke-width="1.2" />
-            <circle cx="158" cy="37" r="10" fill="rgba(226,232,240,0.22)" stroke="var(--text-sub)" stroke-width="1.3" />
-            <text x="176" y="32" class="svg-chem" style="fill:var(--chalk-cyan); font-size:11.5px;">Mn²⁺ (+2)</text>
-            <text x="176" y="50" class="svg-text-sub" style="font-size:9px;">無色澄清（滴定標準）</text>
-            <rect x="276" y="23" width="42" height="24" rx="4" fill="rgba(103,232,249,0.22)" stroke="var(--chalk-cyan)" stroke-width="1" />
-            <text x="297" y="39" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10px;">+5e⁻</text>
+            <!-- 分支 1：酸性 -->
+            <path d="M 74 74 L 100 32 L 136 32" fill="none" stroke="var(--chalk-cyan)" stroke-width="1.6" marker-end="url(#arr-ph-cyn)" />
+            <text x="106" y="25" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-cyan); font-size:8.8px; font-weight:800;">酸性</text>
+            <rect x="140" y="8" width="184" height="48" rx="6" fill="rgba(103,232,249,0.1)" stroke="var(--chalk-cyan)" stroke-width="1.2" />
+            <circle cx="158" cy="32" r="9.5" fill="rgba(226,232,240,0.22)" stroke="var(--text-sub)" stroke-width="1.3" />
+            <text x="175" y="28" class="svg-chem" style="fill:var(--chalk-cyan); font-size:11.2px;">Mn²⁺ (+2)</text>
+            <text x="175" y="45" class="svg-text-sub" style="font-size:8.8px;">無色澄清（滴定標準）</text>
+            <rect x="276" y="20" width="42" height="24" rx="4" fill="rgba(103,232,249,0.22)" stroke="var(--chalk-cyan)" stroke-width="1" />
+            <text x="297" y="36" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10px;">+5e⁻</text>
 
             <!-- 分支 2：弱酸或中性 -->
-            <line x1="76" y1="104" x2="136" y2="104" stroke="var(--chalk-orange)" stroke-width="1.6" marker-end="url(#arr-ph-org)" />
-            <text x="108" y="97" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-orange); font-size:8.6px; font-weight:800;">弱酸/中性</text>
-            <rect x="140" y="77" width="184" height="54" rx="6" fill="rgba(253,186,116,0.1)" stroke="var(--chalk-orange)" stroke-width="1.2" />
-            <circle cx="158" cy="104" r="10" fill="#78350f" stroke="var(--chalk-orange)" stroke-width="1.3" />
-            <text x="176" y="99" class="svg-chem" style="fill:var(--chalk-orange); font-size:11.5px;">MnO₂↓ (+4)</text>
-            <text x="176" y="117" class="svg-text-sub" style="font-size:9px;">棕色沉澱（遮蔽終點）</text>
-            <rect x="276" y="90" width="42" height="24" rx="4" fill="rgba(253,186,116,0.22)" stroke="var(--chalk-orange)" stroke-width="1" />
-            <text x="297" y="106" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10px;">+3e⁻</text>
+            <line x1="74" y1="92" x2="136" y2="92" stroke="var(--chalk-orange)" stroke-width="1.6" marker-end="url(#arr-ph-org)" />
+            <text x="107" y="85" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-orange); font-size:8.5px; font-weight:800;">弱酸/中性</text>
+            <rect x="140" y="68" width="184" height="48" rx="6" fill="rgba(253,186,116,0.1)" stroke="var(--chalk-orange)" stroke-width="1.2" />
+            <circle cx="158" cy="92" r="9.5" fill="#78350f" stroke="var(--chalk-orange)" stroke-width="1.3" />
+            <text x="175" y="88" class="svg-chem" style="fill:var(--chalk-orange); font-size:11.2px;">MnO₂↓ (+4)</text>
+            <text x="175" y="105" class="svg-text-sub" style="font-size:8.8px;">棕色沉澱（遮蔽終點）</text>
+            <rect x="276" y="80" width="42" height="24" rx="4" fill="rgba(253,186,116,0.22)" stroke="var(--chalk-orange)" stroke-width="1" />
+            <text x="297" y="96" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10px;">+3e⁻</text>
 
-            <!-- 分支 3：強鹼性 -->
-            <path d="M 76 122 L 102 171 L 136 171" fill="none" stroke="var(--chalk-green)" stroke-width="1.6" marker-end="url(#arr-ph-grn)" />
-            <text x="106" y="186" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-green); font-size:8.8px; font-weight:800;">強鹼性</text>
-            <rect x="140" y="144" width="184" height="54" rx="6" fill="rgba(134,239,172,0.1)" stroke="var(--chalk-green)" stroke-width="1.2" />
-            <circle cx="158" cy="171" r="10" fill="#15803d" stroke="var(--chalk-green)" stroke-width="1.3" />
-            <text x="176" y="166" class="svg-chem" style="fill:var(--chalk-green); font-size:11.5px;">MnO₄²⁻ (+6)</text>
-            <text x="176" y="184" class="svg-text-sub" style="font-size:9px;">綠色溶液（錳酸根）</text>
-            <rect x="276" y="157" width="42" height="24" rx="4" fill="rgba(134,239,172,0.22)" stroke="var(--chalk-green)" stroke-width="1" />
-            <text x="297" y="173" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10px;">+1e⁻</text>
+            <!-- 分支 3：鹼性 -->
+            <path d="M 74 110 L 100 152 L 136 152" fill="none" stroke="var(--chalk-green)" stroke-width="1.6" marker-end="url(#arr-ph-grn)" />
+            <text x="106" y="166" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-green); font-size:8.8px; font-weight:800;">鹼性</text>
+            <rect x="140" y="128" width="184" height="48" rx="6" fill="rgba(134,239,172,0.1)" stroke="var(--chalk-green)" stroke-width="1.2" />
+            <circle cx="158" cy="152" r="9.5" fill="#15803d" stroke="var(--chalk-green)" stroke-width="1.3" />
+            <text x="175" y="148" class="svg-chem" style="fill:var(--chalk-green); font-size:11.2px;">MnO₄²⁻ (+6)</text>
+            <text x="175" y="165" class="svg-text-sub" style="font-size:8.8px;">綠色溶液（錳酸根）</text>
+            <rect x="276" y="140" width="42" height="24" rx="4" fill="rgba(134,239,172,0.22)" stroke="var(--chalk-green)" stroke-width="1" />
+            <text x="297" y="156" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10px;">+1e⁻</text>
           </svg>
-          <div class="diagram-caption">圖 2：MnO₄⁻ 依溶液酸鹼度分為三種還原路徑（5e⁻ / 3e⁻ / 1e⁻）</div>
+          <div class="diagram-caption">圖 2：MnO₄⁻ 依溶液酸鹼度分為三種還原顏色與電子數</div>
         </div>
-
-        <table class="mini-table">
-          <thead>
-            <tr>
-              <th>反應環境</th>
-              <th>半反應主產物</th>
-              <th>得 e⁻</th>
-              <th>外觀顏色</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><b>強酸性</b></td>
-              <td><span class="cloze" style="color:var(--chalk-cyan); font-weight:800;">Mn²⁺</span>（+8H⁺）</td>
-              <td style="color:var(--chalk-yellow); font-weight:800;">5e⁻</td>
-              <td>無色</td>
-            </tr>
-            <tr>
-              <td><b>弱酸/中性</b></td>
-              <td><span class="cloze" style="color:var(--chalk-orange); font-weight:800;">MnO₂</span>（沉澱）</td>
-              <td style="color:var(--chalk-yellow); font-weight:800;">3e⁻</td>
-              <td>棕色</td>
-            </tr>
-            <tr>
-              <td><b>強鹼性</b></td>
-              <td><span class="cloze" style="color:var(--chalk-green); font-weight:800;">MnO₄²⁻</span></td>
-              <td style="color:var(--chalk-yellow); font-weight:800;">1e⁻</td>
-              <td>綠色</td>
-            </tr>
-          </tbody>
-        </table>
 
         <div class="note-pill">
           🎯 展哥記憶法：「酸五無、中三棕、鹼一綠」，背起來秒殺過錳酸鉀變色題！
@@ -676,83 +855,94 @@
         </div>
 
         <div class="section-box" style="border-left-color: var(--chalk-pink);">
-          <div class="sub-head" style="color:var(--chalk-pink);">3. 當顏色複雜時，科學上會以「反滴定」處理！</div>
-          <div style="font-size:0.76rem; line-height:1.58;">
-            • 例如分析 <b class="chem-nowrap" style="color:var(--chalk-orange);">Fe²⁺</b> 時，先以<b>大量 MnO₄⁻</b> 故意滴過頭使溶液呈<b style="color:var(--chalk-purple);">深紫色</b>，再用 <span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">C₂O₄²⁻</span> 在下一次滴定時，將過量的紫色滴回<b style="color:var(--chalk-green);">無色或淡色</b>！<br>
-            • <b>關鍵等式</b>：氧化劑轉移 e 數 ＝ 還原劑 1 轉移 e ＋ 還原劑 2 轉移 e。
+          <div class="sub-head" style="color:var(--chalk-pink);">當顏色複雜時，科學上會以「<span class="cloze" style="color:var(--chalk-yellow);">反滴定</span>」處理</div>
+          <div style="font-size:0.76rem; line-height:1.6;">
+            例如分析 <b class="chem-nowrap" style="color:var(--chalk-orange);">Fe²⁺</b> 時，故意先以 <b class="chem-nowrap" style="color:var(--chalk-purple);">MnO₄⁻</b> 滴過頭，使溶液呈<b style="color:var(--chalk-purple);">深紫色</b>；再用 <span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">C₂O₄²⁻</span> 將過量的紫色 MnO₄⁻ 在下一次滴定時，滴回<b style="color:var(--chalk-green);">無色或是淡色</b>。
           </div>
         </div>
 
-        <!-- 內嵌 SVG 3：反滴定流程與電子總帳條 -->
+        <!-- 內嵌 SVG 3：還原黑板「反滴定」雙滴定管裝置圖 -->
         <div class="diagram-slot">
-          <svg viewBox="0 0 330 220" role="img" aria-label="反滴定流程與電子守恆總帳圖：大量過錳酸鉀滴定亞鐵離子呈深紫色，再以草酸根滴回無色或淡色；氧化劑轉移電子數等於亞鐵離子失1電子加上草酸根失2電子">
+          <svg viewBox="0 0 330 132" role="img" aria-label="反滴定流程裝置圖：先以大量過錳酸鉀滴成深紫色，再以草酸根滴回無色或淡色">
             <defs>
               <marker id="arr-bk-yel" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-yellow)" />
               </marker>
             </defs>
 
-            <!-- 上半部：兩階段反滴定裝置 -->
+            <text x="165" y="15" text-anchor="middle" class="svg-text" style="fill:var(--chalk-pink); font-size:10.5px;">反滴定操作流程</text>
+
             <!-- 滴定管 1（大量 KMnO4） -->
-            <rect x="64" y="8" width="10" height="34" fill="none" stroke="var(--text-sub)" stroke-width="1.3" />
-            <rect x="65" y="14" width="8" height="27" fill="rgba(147,51,234,0.88)" />
-            <path d="M 66 42 L 69 52 L 72 42" fill="none" stroke="var(--text-sub)" stroke-width="1.2" />
-            <text x="80" y="23" class="svg-chem" style="fill:var(--chalk-purple); font-size:9.3px;">大量 KMnO₄</text>
-            <text x="80" y="36" class="svg-text-sub" style="fill:var(--chalk-pink); font-size:8.4px; font-weight:800;">故意滴過頭</text>
+            <rect x="64" y="22" width="10" height="34" fill="none" stroke="var(--text-sub)" stroke-width="1.3" />
+            <rect x="65" y="28" width="8" height="27" fill="rgba(147,51,234,0.88)" />
+            <path d="M 66 56 L 69 66 L 72 56" fill="none" stroke="var(--text-sub)" stroke-width="1.2" />
+            <text x="80" y="37" class="svg-chem" style="fill:var(--chalk-purple); font-size:9.8px;">大量 KMnO₄</text>
+            <text x="80" y="50" class="svg-text-sub" style="fill:var(--chalk-pink); font-size:8.5px; font-weight:800;">故意滴過頭</text>
 
             <!-- 錐形瓶 1（深紫色） -->
-            <path d="M 64 58 L 74 58 L 74 68 L 88 96 L 50 96 L 64 68 Z" fill="rgba(192,132,252,0.16)" stroke="var(--chalk-purple)" stroke-width="1.5" />
-            <path d="M 57 81 L 81 81 L 86 94 L 52 94 Z" fill="rgba(147,51,234,0.88)" />
-            <text x="69" y="110" text-anchor="middle" class="svg-text" style="fill:var(--chalk-purple); font-size:9.4px;">① 呈深紫色</text>
+            <path d="M 64 72 L 74 72 L 74 82 L 88 108 L 50 108 L 64 82 Z" fill="rgba(192,132,252,0.16)" stroke="var(--chalk-purple)" stroke-width="1.5" />
+            <path d="M 57 94 L 81 94 L 86 106 L 52 106 Z" fill="rgba(147,51,234,0.88)" />
+            <text x="69" y="123" text-anchor="middle" class="svg-text" style="fill:var(--chalk-purple); font-size:9.8px;">深紫色</text>
 
             <!-- 過渡箭頭 -->
-            <line x1="108" y1="78" x2="190" y2="78" stroke="var(--chalk-yellow)" stroke-width="1.8" marker-end="url(#arr-bk-yel)" />
-            <text x="149" y="70" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-cyan); font-size:8.6px; font-weight:800;">以 C₂O₄²⁻ 反滴定</text>
+            <line x1="112" y1="90" x2="196" y2="90" stroke="var(--chalk-yellow)" stroke-width="2" marker-end="url(#arr-bk-yel)" />
+            <text x="154" y="82" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-cyan); font-size:8.8px; font-weight:800;">再反滴定</text>
 
             <!-- 滴定管 2（C2O4^2-） -->
-            <rect x="234" y="8" width="10" height="34" fill="none" stroke="var(--text-sub)" stroke-width="1.3" />
-            <rect x="235" y="14" width="8" height="27" fill="rgba(103,232,249,0.4)" />
-            <path d="M 236 42 L 239 52 L 242 42" fill="none" stroke="var(--text-sub)" stroke-width="1.2" />
-            <text x="250" y="23" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.3px;">C₂O₄²⁻</text>
-            <text x="250" y="36" class="svg-text-sub" style="fill:var(--chalk-green); font-size:8.4px; font-weight:800;">消耗過量 MnO₄⁻</text>
+            <rect x="234" y="22" width="10" height="34" fill="none" stroke="var(--text-sub)" stroke-width="1.3" />
+            <rect x="235" y="28" width="8" height="27" fill="rgba(103,232,249,0.4)" />
+            <path d="M 236 56 L 239 66 L 242 56" fill="none" stroke="var(--text-sub)" stroke-width="1.2" />
+            <text x="250" y="37" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.8px;">C₂O₄²⁻</text>
+            <text x="250" y="50" class="svg-text-sub" style="fill:var(--chalk-green); font-size:8.5px; font-weight:800;">消耗過量</text>
 
-            <!-- 錐形瓶 2（無色或淡色） -->
-            <path d="M 234 58 L 244 58 L 244 68 L 258 96 L 220 96 L 234 68 Z" fill="rgba(134,239,172,0.08)" stroke="var(--chalk-green)" stroke-width="1.5" />
-            <path d="M 227 81 L 251 81 L 256 94 L 222 94 Z" fill="rgba(226,232,240,0.24)" />
-            <text x="239" y="110" text-anchor="middle" class="svg-text" style="fill:var(--chalk-green); font-size:9.4px;">② 無色或淡色</text>
-
-            <!-- 下半部：電子總帳分配條 -->
-            <line x1="10" y1="120" x2="320" y2="120" stroke="var(--card-border)" stroke-dasharray="4 3" />
-            <text x="165" y="133" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.9px; font-weight:800;">氧化劑轉移 e 數 ＝ 還原劑 1 轉移 e ＋ 還原劑 2 轉移 e</text>
-
-            <!-- 上條：氧化劑總得電子 -->
-            <rect x="12" y="140" width="306" height="26" rx="5" fill="rgba(168,85,247,0.28)" stroke="var(--chalk-purple)" stroke-width="1.3" />
-            <text x="165" y="157" text-anchor="middle" class="svg-chem" style="fill:var(--text-main); font-size:10.3px;">[MnO₄⁻] × __ mL × 5e⁻</text>
-
-            <text x="165" y="179" text-anchor="middle" class="svg-text" style="fill:var(--chalk-yellow); font-size:12px;">＝</text>
-
-            <!-- 下條左：待測還原劑 1 -->
-            <rect x="12" y="184" width="150" height="28" rx="5" fill="rgba(253,186,116,0.22)" stroke="var(--chalk-orange)" stroke-width="1.3" />
-            <text x="87" y="202" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-orange); font-size:9.6px;">[Fe²⁺](?) × V₁ × 1</text>
-
-            <text x="171" y="202" text-anchor="middle" class="svg-text" style="fill:var(--chalk-yellow); font-size:11px;">＋</text>
-
-            <!-- 下條右：反滴定還原劑 2 -->
-            <rect x="180" y="184" width="138" height="28" rx="5" fill="rgba(103,232,249,0.2)" stroke="var(--chalk-cyan)" stroke-width="1.3" />
-            <text x="249" y="202" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.5px;">[C₂O₄²⁻] × V₂ × 2</text>
+            <!-- 錐形瓶 2（無色／淡色） -->
+            <path d="M 234 72 L 244 72 L 244 82 L 258 108 L 220 108 L 234 82 Z" fill="rgba(134,239,172,0.08)" stroke="var(--chalk-green)" stroke-width="1.5" />
+            <path d="M 227 94 L 251 94 L 256 106 L 222 106 Z" fill="rgba(226,232,240,0.24)" />
+            <text x="239" y="123" text-anchor="middle" class="svg-text" style="fill:var(--chalk-green); font-size:9.8px;">無色／淡色</text>
           </svg>
-          <div class="diagram-caption">圖 3：反滴定只需列「一條電子總帳」，把過量部分直接加在等號右邊</div>
+          <div class="diagram-caption">圖 3：大量 KMnO₄ 滴成深紫色 → 再用 C₂O₄²⁻ 滴回無色或淡色</div>
         </div>
 
-        <div class="reaction-box" style="border-left: 3px solid var(--chalk-pink); font-size:0.74rem; line-height:1.58;">
-          <b>各物質半反應與轉移電子數：</b><br>
-          • <b class="chem-nowrap" style="color:var(--chalk-purple);">MnO₄⁻</b>（酸性）→ Mn²⁺（得 <span class="cloze" style="color:var(--chalk-purple); font-weight:bold;">5e⁻</span>）<br>
-          • <b class="chem-nowrap" style="color:var(--chalk-orange);">Fe²⁺</b> ──▶ Fe³⁺（失 <span class="cloze" style="color:var(--chalk-orange); font-weight:bold;">1e⁻</span>，待測未知數）<br>
-          • <b class="chem-nowrap" style="color:var(--chalk-cyan);">C₂O₄²⁻</b> ──▶ 2CO₂（失 <span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">2e⁻</span>，反滴定已知）
+        <!-- 板書垂直對齊：電子總帳＋已知(✓)/未知(?)＋半反應 -->
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-pink);">
+          <div class="eq-scroll">
+            <div class="back-eq-grid">
+              <!-- 第 1 列：文字標題 -->
+              <div class="eq-hd" style="color:var(--chalk-purple);">氧化劑轉移 e 數</div>
+              <div class="eq-op">＝</div>
+              <div class="eq-hd" style="color:var(--chalk-orange);">還原劑 1 轉移 e</div>
+              <div class="eq-op">＋</div>
+              <div class="eq-hd" style="color:var(--chalk-cyan);">還原劑 2 轉移 e</div>
+
+              <!-- 第 2 列：算式主體（垂直對齊） -->
+              <div style="font-weight:800;">[MnO₄⁻]×<span class="chalk-u">　</span>mL×<span class="cloze chalk-u" style="color:var(--chalk-purple);">5e⁻</span></div>
+              <div class="eq-op">＝</div>
+              <div style="font-weight:800;">[Fe²⁺]×<span class="chalk-u">　</span>mL×<span class="cloze chalk-u" style="color:var(--chalk-orange);">1</span></div>
+              <div class="eq-op">＋</div>
+              <div style="font-weight:800;">[C₂O₄²⁻]×<span class="chalk-u">　</span>mL×<span class="cloze chalk-u" style="color:var(--chalk-cyan);">2</span></div>
+
+              <!-- 第 3 列：板書 ✓ 與 ? 標記 -->
+              <div class="eq-mark"><span style="color:var(--chalk-green);">✓</span><span style="color:var(--chalk-green);">✓</span></div>
+              <div></div>
+              <div class="eq-mark"><span style="color:var(--chalk-yellow); font-size:0.74rem;">?</span><span style="color:var(--chalk-green);">✓</span></div>
+              <div></div>
+              <div class="eq-mark"><span style="color:var(--chalk-green);">✓</span><span style="color:var(--chalk-green);">✓</span></div>
+
+              <!-- 第 4 列：對應半反應 -->
+              <div class="eq-half" style="color:var(--chalk-purple);">MnO₄⁻ ─5e⁻→ Mn²⁺</div>
+              <div></div>
+              <div class="eq-half" style="color:var(--chalk-orange);">Fe²⁺ ─1e⁻→ Fe³⁺</div>
+              <div></div>
+              <div class="eq-half" style="color:var(--chalk-cyan);">C₂O₄²⁻ ─2e⁻→ 2CO₂</div>
+            </div>
+          </div>
+          <div style="margin-top:6px; font-size:0.7rem; color:var(--text-sub); text-align:center;">
+            （<b style="color:var(--chalk-green);">✓</b>＝已知數據；<b style="color:var(--chalk-yellow);">?</b>＝唯一待求未知數 [Fe²⁺]）
+          </div>
         </div>
 
         <div class="note-pill">
-          🔥 展哥必殺：別分開算「剩多少」，直接列 總得e⁻ ＝ 還原1 ＋ 還原2！
+          🔥 展哥必殺：別分開算「剩多少」，直接列 氧化劑 Δe ＝ 還原 1 Δe ＋ 還原 2 Δe！
         </div>
       </div>
 
@@ -764,72 +954,104 @@
         </div>
 
         <div class="section-box" style="border-left-color: var(--chalk-orange);">
-          <div class="sub-head" style="color:var(--chalk-orange);">4. 板書例 3：二鉻酸鉀反滴定亞硝酸根</div>
-          <div style="font-size:0.76rem; line-height:1.55;">
-            以 <b>0.1 M <span class="chem-nowrap" style="color:var(--chalk-orange);">K₂Cr₂O₇（橙色）</span></b>滴定 <b>NO₂⁻ 溶液 10 mL</b>：先加入 <b>20 mL Cr₂O₇²⁻</b>，再以 <b>0.1 M S₂O₃²⁻</b> 反滴定使其變<b style="color:var(--chalk-green);">綠色</b>需 <b>1 mL</b>，求 <b class="chem-nowrap">[NO₂⁻]</b>？
+          <div class="sub-head" style="color:var(--chalk-orange);">3. 以 0.1 M K₂Cr₂O₇（橙色）滴定 NO₂⁻ 溶液 10 mL</div>
+          <div style="font-size:0.76rem; line-height:1.6;">
+            先在 <b class="chem-nowrap" style="color:var(--chalk-cyan);">NO₂⁻</b> 中加入 <b>20 mL <span class="chem-nowrap" style="color:var(--chalk-orange);">Cr₂O₇²⁻</span></b>，再以 <b>0.1 M <span class="chem-nowrap" style="color:var(--chalk-red);">S₂O₃²⁻</span></b> 對其反滴定使其變<b style="color:var(--chalk-green);">綠色</b>需 <b>1 mL</b>，求 <b>[NO₂⁻]</b>？
           </div>
         </div>
 
-        <!-- 內嵌 SVG 4：先備知識與三組電子轉移（還原劃掉 S4O6^2- 警示） -->
-        <div class="diagram-slot">
-          <svg viewBox="0 0 330 222" role="img" aria-label="先備知識與二鉻酸根反滴定亞硝酸根電子轉移圖：二鉻酸根橙色變綠色得6電子，亞硝酸根變硝酸根失2電子，硫代硫酸根與二鉻酸根反應不是生成連四硫酸根而是硫酸根失8電子，解得亞硝酸根濃度 0.56M">
-            <!-- 頂部變色提示 -->
-            <rect x="8" y="6" width="314" height="22" rx="5" fill="rgba(253,186,116,0.16)" stroke="var(--chalk-orange)" stroke-width="1" />
-            <text x="165" y="21" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-orange); font-size:8.9px; font-weight:800;">※ 先備知識與變色：Cr₂O₇²⁻（橙色） ── 反滴定 ──▶ 2Cr³⁺（綠色）</text>
+        <!-- 板書垂直對齊：例 3 電子總帳 -->
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-yellow);">
+          <div class="eq-scroll">
+            <div class="back-eq-grid">
+              <!-- 第 1 列：標題 -->
+              <div class="eq-hd" style="color:var(--chalk-orange);">氧化劑 Δe 數</div>
+              <div class="eq-op">＝</div>
+              <div class="eq-hd" style="color:var(--chalk-cyan);">還原劑 1 Δe</div>
+              <div class="eq-op">＋</div>
+              <div class="eq-hd" style="color:var(--chalk-red);">還原劑 2 Δe</div>
 
-            <!-- 列 1：氧化劑 Cr2O7^2- -->
-            <rect x="8" y="34" width="314" height="44" rx="6" fill="rgba(253,186,116,0.1)" stroke="var(--chalk-orange)" stroke-width="1.2" />
-            <text x="14" y="52" class="svg-chem" style="fill:var(--chalk-orange); font-size:10.4px;">Cr₂O₇²⁻</text>
-            <text x="14" y="69" class="svg-text-sub" style="font-size:8.3px;">橙色 (+6×2)</text>
-            <text x="108" y="50" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.8px; font-weight:800;">得 6e⁻</text>
-            <line x1="78" y1="56" x2="138" y2="56" stroke="var(--chalk-orange)" stroke-width="1.4" />
-            <text x="144" y="59" class="svg-chem" style="fill:var(--chalk-green); font-size:10.3px;">2Cr³⁺ (綠)</text>
-            <rect x="218" y="42" width="98" height="28" rx="4" fill="rgba(253,224,71,0.16)" stroke="var(--chalk-yellow)" stroke-width="1" />
-            <text x="267" y="60" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9.5px;">0.1×20×6 = 12</text>
+              <!-- 第 2 列：帶入數值（對應黑板底線） -->
+              <div style="font-weight:800;"><span class="chalk-u">0.1</span>×<span class="chalk-u">20</span>×<span class="chalk-u" style="color:var(--chalk-orange);">6e⁻</span></div>
+              <div class="eq-op">＝</div>
+              <div style="font-weight:800;"><span class="chalk-u" style="color:var(--chalk-cyan);">[NO₂⁻]</span>×<span class="chalk-u">10</span>×<span class="chalk-u" style="color:var(--chalk-cyan);">2e⁻</span></div>
+              <div class="eq-op">＋</div>
+              <div style="font-weight:800;"><span class="chalk-u">0.1</span>×<span class="chalk-u">1</span>×<span class="cloze chalk-u" style="color:var(--chalk-red);">8e⁻</span></div>
 
-            <!-- 列 2：還原劑 1 NO2- -->
-            <rect x="8" y="84" width="314" height="44" rx="6" fill="rgba(103,232,249,0.08)" stroke="var(--chalk-cyan)" stroke-width="1.2" />
-            <text x="14" y="102" class="svg-chem" style="fill:var(--chalk-cyan); font-size:10.4px;">NO₂⁻</text>
-            <text x="14" y="119" class="svg-text-sub" style="font-size:8.3px;">待測 (+3)</text>
-            <text x="108" y="100" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-cyan); font-size:8.8px; font-weight:800;">失 2e⁻</text>
-            <line x1="78" y1="106" x2="138" y2="106" stroke="var(--chalk-cyan)" stroke-width="1.4" />
-            <text x="144" y="109" class="svg-chem" style="fill:var(--text-main); font-size:10.3px;">NO₃⁻ (+5)</text>
-            <rect x="218" y="92" width="98" height="28" rx="4" fill="rgba(103,232,249,0.14)" stroke="var(--chalk-cyan)" stroke-width="1" />
-            <text x="267" y="110" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:9.3px;">[NO₂⁻]×10×2</text>
-
-            <!-- 列 3：還原劑 2 S2O3^2-（還原板書劃掉 S4O6^2- 改寫 2SO4^2-！） -->
-            <rect x="8" y="134" width="314" height="60" rx="6" fill="rgba(248,113,113,0.14)" stroke="var(--chalk-red)" stroke-width="1.5" />
-            <text x="14" y="152" class="svg-chem" style="fill:var(--chalk-red); font-size:10.2px;">S₂O₃²⁻</text>
-            <text x="14" y="167" class="svg-text-sub" style="font-size:8.2px;">反滴 (+2×2)</text>
-            <text x="77" y="148" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-red); font-size:8.8px; font-weight:900;">失 8e⁻！</text>
-            <line x1="58" y1="154" x2="96" y2="154" stroke="var(--chalk-red)" stroke-width="1.5" />
-
-            <!-- 被打叉的 S4O6^2- -->
-            <text x="122" y="158" text-anchor="middle" class="svg-chem" style="fill:var(--text-sub); font-size:9.4px; opacity:0.75;">S₄O₆²⁻</text>
-            <line x1="103" y1="147" x2="141" y2="161" stroke="var(--chalk-red)" stroke-width="1.8" />
-            <line x1="141" y1="147" x2="103" y2="161" stroke="var(--chalk-red)" stroke-width="1.8" />
-
-            <!-- 正確產物 2SO4^2- -->
-            <text x="180" y="158" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-red); font-size:10.6px;">2SO₄²⁻</text>
-            <text x="180" y="170" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-red); font-size:8px;">(+6×2)</text>
-
-            <rect x="218" y="141" width="98" height="28" rx="4" fill="rgba(248,113,113,0.22)" stroke="var(--chalk-red)" stroke-width="1" />
-            <text x="267" y="159" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:9.4px;">0.1×1×8 = 0.8</text>
-
-            <!-- 板書底部手寫叮嚀 -->
-            <text x="165" y="187" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:8.6px; font-weight:800;">★ 注意：是跟 Cr₂O₇²⁻ 反應，不是 I₂！</text>
-
-            <!-- 底部計算總結 -->
-            <text x="165" y="213" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-yellow); font-size:10.6px;">12 ＝ [NO₂⁻]×20 ＋ 0.8  ⇒  [NO₂⁻] ＝ 0.56 M</text>
-          </svg>
-          <div class="diagram-caption">圖 4：強氧化劑 Cr₂O₇²⁻ 將 S₂O₃²⁻ 徹底氧化至 2SO₄²⁻（每莫耳失 8e⁻！）</div>
+              <!-- 第 3 列：化簡對齊 -->
+              <div style="color:var(--chalk-orange); font-weight:800;">12</div>
+              <div class="eq-op">＝</div>
+              <div style="color:var(--chalk-cyan); font-weight:800;">20 [NO₂⁻]</div>
+              <div class="eq-op">＋</div>
+              <div style="color:var(--chalk-red); font-weight:800;">0.8</div>
+            </div>
+          </div>
+          <div style="margin-top:6px; padding-top:5px; border-top:1px dashed var(--card-border); text-align:center; font-weight:800;">
+            ⇒ 20 [NO₂⁻] ＝ 11.2　⇒　<b>[NO₂⁻] ＝ <span class="cloze gold-val chalk-u">0.56</span> M</b>
+          </div>
         </div>
 
-        <div class="reaction-box" style="border-left: 3px solid var(--chalk-red); font-size:0.74rem; line-height:1.58;">
-          <b>電子總帳詳解：</b><br>
-          0.1 × 20 × <b style="color:var(--chalk-orange);">6e⁻</b> ＝ [NO₂⁻] × 10 × <b style="color:var(--chalk-cyan);">2e⁻</b> ＋ 0.1 × 1 × <span class="cloze" style="color:var(--chalk-red); font-weight:bold;">8e⁻</span><br>
-          12 ＝ 20 × [NO₂⁻] ＋ 0.8 ⇒ 20 × [NO₂⁻] ＝ 11.2<br>
-          解得 <b>[NO₂⁻] ＝ <span class="cloze gold-val">0.56 M</span></b>
+        <!-- 內嵌 SVG 4：還原黑板右下角「※ 先備知識」兩上一下配置 -->
+        <div class="diagram-slot">
+          <svg viewBox="0 0 330 164" role="img" aria-label="先備知識：左為二鉻酸根橙色得6電子變綠色鉻離子，右為亞硝酸根失2電子變硝酸根，下方硫代硫酸根與二鉻酸根反應不是連四硫酸根而是失8電子變硫酸根">
+            <defs>
+              <marker id="arr-pk-org" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-orange)" />
+              </marker>
+              <marker id="arr-pk-cyn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-cyan)" />
+              </marker>
+              <marker id="arr-pk-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-red)" />
+              </marker>
+            </defs>
+
+            <!-- 標題：※ 先備知識 -->
+            <text x="12" y="17" class="svg-text" style="fill:var(--chalk-yellow); font-size:11px;">※ 先備知識</text>
+
+            <!-- 左上塊：Cr2O7^2- → 2Cr3+ -->
+            <rect x="8" y="24" width="166" height="58" rx="6" fill="rgba(253,186,116,0.09)" stroke="var(--chalk-orange)" stroke-width="1.1" />
+            <text x="41" y="51" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-orange); font-size:11px;">Cr₂O₇²⁻</text>
+            <text x="41" y="69" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-orange); font-size:9px;">橙色 (+6×2)</text>
+
+            <text x="95" y="42" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9.2px; font-weight:900;">得 6e⁻</text>
+            <line x1="72" y1="48" x2="117" y2="48" stroke="var(--chalk-orange)" stroke-width="1.5" marker-end="url(#arr-pk-org)" />
+
+            <text x="147" y="51" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-green); font-size:11px;">2Cr³⁺</text>
+            <text x="147" y="69" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-green); font-size:9px;">綠色 (+3×2)</text>
+
+            <!-- 右上塊：NO2- → NO3- -->
+            <rect x="180" y="24" width="142" height="58" rx="6" fill="rgba(103,232,249,0.08)" stroke="var(--chalk-cyan)" stroke-width="1.1" />
+            <text x="206" y="51" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-cyan); font-size:11px;">NO₂⁻</text>
+            <text x="206" y="69" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-cyan); font-size:9px;">+3</text>
+
+            <text x="251" y="42" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9.2px; font-weight:900;">失 2e⁻</text>
+            <line x1="230" y1="48" x2="271" y2="48" stroke="var(--chalk-cyan)" stroke-width="1.5" marker-end="url(#arr-pk-cyn)" />
+
+            <text x="298" y="51" text-anchor="middle" class="svg-chem" style="fill:var(--text-main); font-size:11px;">NO₃⁻</text>
+            <text x="298" y="69" text-anchor="middle" class="svg-text-sub" style="font-size:9px;">+5</text>
+
+            <!-- 下方整欄：S2O3^2- ──8e⁻──▶ [S4O6^2- 劃掉] 2SO4^2- -->
+            <rect x="8" y="90" width="314" height="68" rx="6" fill="rgba(248,113,113,0.14)" stroke="var(--chalk-red)" stroke-width="1.5" />
+            <text x="48" y="116" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-red); font-size:11.8px;">S₂O₃²⁻</text>
+            <text x="48" y="131" text-anchor="middle" class="svg-text-sub" style="font-size:8.6px;">(+2×2)</text>
+
+            <text x="114" y="106" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9.8px; font-weight:900;">失 8e⁻！</text>
+            <line x1="82" y1="113" x2="145" y2="113" stroke="var(--chalk-red)" stroke-width="1.7" marker-end="url(#arr-pk-red)" />
+
+            <!-- 被紅叉劃掉的 S4O6^2- -->
+            <text x="186" y="116" text-anchor="middle" class="svg-chem" style="fill:var(--text-sub); font-size:11px; opacity:0.7;">S₄O₆²⁻</text>
+            <line x1="162" y1="103" x2="210" y2="122" stroke="var(--chalk-red)" stroke-width="2" />
+            <line x1="210" y1="103" x2="162" y2="122" stroke="var(--chalk-red)" stroke-width="2" />
+
+            <!-- 正確產物 2SO4^2- -->
+            <text x="268" y="116" text-anchor="middle" class="svg-chem" style="fill:var(--chalk-red); font-size:12px;">2SO₄²⁻</text>
+            <text x="268" y="131" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-red); font-size:8.6px;">(+6×2)</text>
+
+            <!-- 板書手寫叮嚀 -->
+            <text x="165" y="149" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-size:9.2px; font-weight:900;">★ 注意：是跟 Cr₂O₇²⁻ 反應，不是 I₂！</text>
+          </svg>
+          <div class="diagram-caption">圖 4：黑板右下角「※ 先備知識」——切記 S₂O₃²⁻ 遇強氧化劑失 8e⁻</div>
         </div>
 
         <div class="note-pill">
@@ -986,7 +1208,7 @@
 
   <script>
     (function initPageViews() {
-      const STORAGE_KEY = 'zhan_chain_back_titration_views_v2';
+      const STORAGE_KEY = 'zhan_chain_back_titration_views_v3';
       const el = document.getElementById('pageViews');
       if (!el) return;
       let count = 1;
